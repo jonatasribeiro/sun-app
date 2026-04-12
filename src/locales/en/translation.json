@@ -1,0 +1,108 @@
+{
+    "onboarding": {
+        "welcome": {
+            "title": "Welcome to FinTree, where your dreams become plans.",
+            "subtitle": "A platform built to connect what you want in life with what you do with your money."
+        },
+        "objectives": {
+            "title": "Start by adding your objectives.",
+            "subtitle": "Retirement, your own home, dream trip — set your goals with a deadline and a target amount."
+        },
+        "strategies": {
+            "title": "We help you find the way.",
+            "subtitle": "Allocation strategies created by analysts or customized by you, always tied to your objectives."
+        },
+        "together": {
+            "title": "And then we keep growing together.",
+            "subtitle": "Track your progress, rebalance your portfolio, and watch your wealth grow over time."
+        },
+        "cta": {
+            "next": "Next",
+            "start": "Get started"
+        }
+    },
+    "home": {
+        "hero": {
+            "badge": "Open Beta",
+            "title": "Your financial goals, finally with a real plan.",
+            "description": "Cultivate your wealth with a botanist's precision. An editorial experience for managing your investments, without the complexity of traditional spreadsheets.",
+            "ctaPrimary": "I want early access",
+            "ctaSecondary": "See how it works"
+        },
+        "bento": {
+            "organic": {
+                "title": "Organic Vision",
+                "description": "Track your growth like a developing forest."
+            },
+            "sustainable": {
+                "title": "Sustainable"
+            },
+            "secure": {
+                "title": "Secure"
+            }
+        },
+        "visual": {
+            "title": "Plant today.",
+            "description": "Financial harvest requires patience and the right tools."
+        },
+        "testimonial": {
+            "count": "+2,500 people are already in line",
+            "quote": "\"Finally a finance app that doesn't feel like a bank, but like a private garden.\"",
+            "author": "— Marina Silva, Designer"
+        },
+        "finalCta": {
+            "title": "Ready to start your real plan?",
+            "button": "Secure my spot"
+        },
+        "nav": {
+            "home": "Home",
+            "investments": "Investments",
+            "goals": "Goals",
+            "profile": "Profile"
+        }
+    },
+    "goals": {
+        "types": {
+            "financial_independence": "Financial Independence",
+            "retirement": "Retirement",
+            "real_estate": "Real Estate",
+            "vehicle": "Vehicle",
+            "travel": "Travel",
+            "education": "Education",
+            "secret": "Secret Plan"
+        },
+        "units": {
+            "months": "months",
+            "years": "years"
+        },
+        "list": {
+            "title": "My Goals",
+            "subtitle": "Your dreams, with a plan and a deadline.",
+            "error": "Could not load your goals.",
+            "retry": "Try again",
+            "empty": {
+                "title": "No goals yet",
+                "description": "Plant your first financial seed and watch your wealth grow.",
+                "cta": "Create my first goal"
+            }
+        },
+        "create": {
+            "title": "New Goal",
+            "typeQuestion": "What goal do you want to reach?",
+            "timelineQuestion": "How long do you have to reach this goal?",
+            "monthlyQuestion": "What is your expected monthly net income?",
+            "targetQuestion": "What is the total value of your goal?",
+            "monthlyHint": "Monthly net value you expect to receive.",
+            "next": "Next",
+            "submit": "Create Goal",
+            "error": "Could not create the goal. Please try again.",
+            "successTitle": "Goal created!",
+            "successDescription": "Your seed has been planted. Now let's grow it together.",
+            "successCta": "See my goals"
+        }
+    },
+    "productList": {
+        "pageTitle": "Product List",
+        "errorLogMessage": "Error fetching data"
+    }
+}

@@ -1,0 +1,108 @@
+{
+    "onboarding": {
+        "welcome": {
+            "title": "Seja bem-vindo à FinTree, onde seus sonhos viram planos.",
+            "subtitle": "Uma plataforma feita para conectar o que você quer na vida com o que você faz com o seu dinheiro."
+        },
+        "objectives": {
+            "title": "Comece adicionando seus objetivos.",
+            "subtitle": "Aposentadoria, casa própria, viagem dos sonhos — defina suas metas com prazo e valor."
+        },
+        "strategies": {
+            "title": "Nós te ajudamos com caminhos.",
+            "subtitle": "Estratégias de alocação criadas por analistas ou personalizadas por você, sempre conectadas aos seus objetivos."
+        },
+        "together": {
+            "title": "E então continuamos juntos regando.",
+            "subtitle": "Acompanhe sua evolução, rebalanceie sua carteira e veja seu patrimônio crescer ao longo do tempo."
+        },
+        "cta": {
+            "next": "Próximo",
+            "start": "Começar"
+        }
+    },
+    "home": {
+        "hero": {
+            "badge": "Beta Aberto",
+            "title": "Seus objetivos financeiros, finalmente com um plano real.",
+            "description": "Cultive seu patrimônio com a precisão de um botânico. Uma experiência editorial para gerir seus investimentos, sem a confusão das planilhas tradicionais.",
+            "ctaPrimary": "Quero acesso antecipado",
+            "ctaSecondary": "Ver como funciona"
+        },
+        "bento": {
+            "organic": {
+                "title": "Visão Orgânica",
+                "description": "Acompanhe seu crescimento como uma floresta em desenvolvimento."
+            },
+            "sustainable": {
+                "title": "Sustentável"
+            },
+            "secure": {
+                "title": "Seguro"
+            }
+        },
+        "visual": {
+            "title": "Plante hoje.",
+            "description": "A colheita financeira requer paciência e as ferramentas certas."
+        },
+        "testimonial": {
+            "count": "+2.500 pessoas já estão na fila",
+            "quote": "\"Finalmente um app de finanças que não parece um banco, mas sim um jardim particular.\"",
+            "author": "— Marina Silva, Designer"
+        },
+        "finalCta": {
+            "title": "Pronto para começar seu plano real?",
+            "button": "Garantir minha vaga"
+        },
+        "nav": {
+            "home": "Home",
+            "investments": "Investimentos",
+            "goals": "Objetivos",
+            "profile": "Perfil"
+        }
+    },
+    "goals": {
+        "types": {
+            "financial_independence": "Independência Financeira",
+            "retirement": "Aposentadoria",
+            "real_estate": "Compra de Imóvel",
+            "vehicle": "Veículo",
+            "travel": "Viagem",
+            "education": "Educação",
+            "secret": "Plano Secreto"
+        },
+        "units": {
+            "months": "meses",
+            "years": "anos"
+        },
+        "list": {
+            "title": "Meus Objetivos",
+            "subtitle": "Seus sonhos, com plano e prazo.",
+            "error": "Não foi possível carregar seus objetivos.",
+            "retry": "Tentar novamente",
+            "empty": {
+                "title": "Nenhum objetivo ainda",
+                "description": "Plante sua primeira semente financeira e veja seu patrimônio crescer.",
+                "cta": "Criar meu primeiro objetivo"
+            }
+        },
+        "create": {
+            "title": "Novo Objetivo",
+            "typeQuestion": "Qual objetivo você quer alcançar?",
+            "timelineQuestion": "Em quanto tempo você quer alcançar esse objetivo?",
+            "monthlyQuestion": "Qual a sua expectativa de renda mensal líquida?",
+            "targetQuestion": "Qual é o valor total do seu objetivo?",
+            "monthlyHint": "Valor líquido mensal que você espera receber.",
+            "next": "Próximo",
+            "submit": "Criar Objetivo",
+            "error": "Não foi possível criar o objetivo. Tente novamente.",
+            "successTitle": "Objetivo criado!",
+            "successDescription": "Sua semente foi plantada. Agora vamos cuidar juntos do seu crescimento.",
+            "successCta": "Ver meus objetivos"
+        }
+    },
+    "productList": {
+        "pageTitle": "Lista de Produtos",
+        "errorLogMessage": "Erro ao consumir dados"
+    }
+}

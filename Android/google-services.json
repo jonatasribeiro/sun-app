@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "78010559747",
+    "project_id": "fintreeappbr",
+    "storage_bucket": "fintreeappbr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78010559747:android:e64bf3dd3bdc20d7748d36",
+        "android_client_info": {
+          "package_name": "br.com.fintree"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwFaTg01_2-gdCDf4CLtNZfhCy2ri1vhc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
