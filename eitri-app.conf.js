@@ -5,7 +5,7 @@ module.exports = {
   "eitri-luminus": "2.22.6",
   "eitri-bifrost": "5.0.0",
   "eitri-commons": "2.2.1",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "public-key": "92892b47-652c-4f8e-afd4-808b35a875ec",
   "applicationId": "21b5c784-6a9c-4544-88af-2d65c5164102",
   "id": "d4e47218-fa73-45f0-a15a-b275a79a6420",

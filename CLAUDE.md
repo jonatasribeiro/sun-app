@@ -228,12 +228,12 @@ className="bg-[#f1f4f0] text-[#414942]"
 
 #### Tipografia
 
-Fontes não são carregadas automaticamente pelo Eitri. Aplique via `style` prop:
+As fontes **Plus Jakarta Sans** e **Inter** são carregadas globalmente via `@import` no `src/assets/styles/global.css`, que é importado em `src/providers/__main__.jsx`. Estão disponíveis em todo o app sem necessidade de import adicional.
 
-```jsx
-style={{ fontFamily: "Plus Jakarta Sans" }}  // headlines
-style={{ fontFamily: "Inter" }}              // body (default)
-```
+- `Inter` é a fonte padrão (`*` no CSS global)
+- `Plus Jakarta Sans` está disponível via classe `.font-headline` ou `style={{ fontFamily: "Plus Jakarta Sans" }}`
+
+Para adicionar outras fontes globais, edite `src/assets/styles/global.css`.
 
 #### TextInput
 

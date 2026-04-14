@@ -84,8 +84,8 @@ export default function OnboardingScreen() {
                   <View className="flex flex-col gap-3 mt-8">
                     <Text
                         render="h1"
-                        className="text-3xl font-bold leading-tight"
-                        style={{ color: "#1A1C1C", fontFamily: "Plus Jakarta Sans" }}
+                        className="font-headline text-3xl font-bold leading-tight"
+                        style={{ color: "#1A1C1C" }}
                     >
                       {t(`onboarding.${slide.key}.title`)}
                     </Text>

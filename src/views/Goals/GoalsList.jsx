@@ -90,7 +90,7 @@ export default function GoalsList() {
         {!loading && !error && goals.length === 0 && (
           <View className="flex flex-col items-center justify-center mt-16 gap-4">
             <Text className="text-6xl">🌱</Text>
-            <Text render="h3" className="text-xl font-bold text-primary text-center" style={{ fontFamily: "Plus Jakarta Sans" }}>
+            <Text render="h3" className="font-headline text-xl font-bold text-primary text-center">
               {t("goals.list.empty.title")}
             </Text>
             <Text render="p" className="text-base text-center" style={{ color: "#414942" }}>
@@ -124,7 +124,7 @@ export default function GoalsList() {
 
                   {/* Info */}
                   <View className="flex flex-col flex-1">
-                    <Text render="h4" className="font-bold text-base" style={{ color: "#1A1C1C", fontFamily: "Plus Jakarta Sans" }}>
+                    <Text render="h4" className="font-headline font-bold text-base" style={{ color: "#1A1C1C" }}>
                       {t(`goals.types.${goal.type}`)}
                     </Text>
                     <Text render="p" className="text-sm mt-0.5" style={{ color: "#414942" }}>

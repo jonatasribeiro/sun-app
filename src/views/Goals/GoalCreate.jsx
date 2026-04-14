@@ -122,7 +122,7 @@ export default function GoalCreate() {
                   >
                     <Text className="text-2xl">{emoji}</Text>
                   </View>
-                  <Text className="text-sm font-semibold text-left" style={{ color: "#1A1C1C", fontFamily: "Plus Jakarta Sans" }}>
+                  <Text className="font-headline text-sm font-semibold text-left" style={{ color: "#1A1C1C" }}>
                     {t(`goals.types.${key}`)}
                   </Text>
                 </View>
@@ -142,7 +142,7 @@ export default function GoalCreate() {
             >
               <Text className="text-2xl">{selectedMeta?.emoji}</Text>
             </View>
-            <Text render="h3" className="text-xl font-bold text-primary" style={{ fontFamily: "Plus Jakarta Sans" }}>
+            <Text render="h3" className="font-headline text-xl font-bold text-primary">
               {t(`goals.types.${selectedType}`)}
             </Text>
           </View>
@@ -158,7 +158,7 @@ export default function GoalCreate() {
             placeholder="10"
             type="number"
             className="w-full text-4xl font-bold text-primary mb-6"
-            style={{ fontFamily: "Plus Jakarta Sans", border: "none", borderBottom: "2px solid #096138", borderRadius: 0, backgroundColor: "transparent", outline: "none" }}
+            style={{ border: "none", borderBottom: "2px solid #096138", borderRadius: 0, backgroundColor: "transparent", outline: "none" }}
           />
 
           {/* Unit toggle */}
@@ -195,7 +195,7 @@ export default function GoalCreate() {
               <Text className="text-2xl">{selectedMeta?.emoji}</Text>
             </View>
             <View className="flex flex-col">
-              <Text render="h3" className="text-xl font-bold text-primary" style={{ fontFamily: "Plus Jakarta Sans" }}>
+              <Text render="h3" className="font-headline text-xl font-bold text-primary">
                 {t(`goals.types.${selectedType}`)}
               </Text>
               <Text render="p" className="text-sm" style={{ color: "#717970" }}>
@@ -221,7 +221,7 @@ export default function GoalCreate() {
             placeholder="0"
             type="number"
             className="w-full text-4xl font-bold text-primary mb-2"
-            style={{ fontFamily: "Plus Jakarta Sans", border: "none", borderBottom: "2px solid #096138", borderRadius: 0, backgroundColor: "transparent", outline: "none" }}
+            style={{ border: "none", borderBottom: "2px solid #096138", borderRadius: 0, backgroundColor: "transparent", outline: "none" }}
           />
 
           {isIncomeBased && (
@@ -255,7 +255,7 @@ export default function GoalCreate() {
           >
             <Text className="text-5xl">🌱</Text>
           </View>
-          <Text render="h2" className="text-3xl font-extrabold text-primary" style={{ fontFamily: "Plus Jakarta Sans" }}>
+          <Text render="h2" className="font-headline text-3xl font-extrabold text-primary">
             {t("goals.create.successTitle")}
           </Text>
           <Text render="p" className="text-base" style={{ color: "#414942" }}>

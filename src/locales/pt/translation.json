@@ -61,6 +61,71 @@
             "profile": "Perfil"
         }
     },
+    "auth": {
+        "fields": {
+            "name": "Nome completo",
+            "namePlaceholder": "Seu nome",
+            "email": "Endereço de e-mail",
+            "password": "Senha",
+            "phone": "Celular",
+            "firstName": "Nome",
+            "lastName": "Sobrenome"
+        },
+        "login": {
+            "title": "Bem-vindo de volta",
+            "subtitle": "Continue sua jornada no bosque digital.",
+            "orEmail": "ou use seu e-mail",
+            "forgot": "Esqueci",
+            "submit": "Entrar",
+            "noAccount": "Não tem uma conta?",
+            "signUpLink": "Comece agora",
+            "security": "Criptografia de ponta a ponta",
+            "error": "E-mail ou senha inválidos. Tente novamente."
+        },
+        "signup": {
+            "title": "Comece sua jornada",
+            "subtitle": "Plantas levam tempo, sua conta não. Junte-se a mais de 2.400 investidores.",
+            "passwordHint": "Mínimo de 6 caracteres",
+            "terms": "Ao criar conta, você concorda com os",
+            "termsLink": "Termos de Investimento",
+            "and": "e a",
+            "privacyLink": "Política de Privacidade",
+            "submit": "Criar conta",
+            "hasAccount": "Já tem uma conta?",
+            "backToLogin": "Entrar",
+            "error": "Não foi possível criar sua conta. Tente novamente.",
+            "errorEmailExists": "Este e-mail já está cadastrado.",
+            "errorWeakPassword": "A senha deve ter pelo menos 6 caracteres."
+        },
+        "forgotPassword": {
+            "title": "Redefinir senha",
+            "subtitle": "Informe seu e-mail e enviaremos um código de verificação.",
+            "subtitleSent": "Código enviado para {{email}}. Verifique sua caixa de entrada.",
+            "codeLabel": "Código de verificação",
+            "codePlaceholder": "000000",
+            "newPasswordLabel": "Nova senha",
+            "confirmPasswordLabel": "Confirmar nova senha",
+            "submitEmail": "Enviar código",
+            "submitReset": "Redefinir senha",
+            "resendHint": "Não recebeu?",
+            "resend": "Reenviar código",
+            "successTitle": "Senha redefinida!",
+            "successDescription": "Sua senha foi atualizada com sucesso. Agora você pode entrar.",
+            "successCta": "Ir para o login",
+            "errorNotFound": "E-mail não encontrado. Verifique e tente novamente.",
+            "errorCode": "Código inválido ou expirado. Solicite um novo.",
+            "errorPasswordMatch": "As senhas não coincidem.",
+            "error": "Não foi possível redefinir a senha. Tente novamente."
+        },
+        "social": {
+            "titleGoogle": "Entrar com Google",
+            "titleApple": "Entrar com Apple",
+            "processing": "Autenticando...",
+            "error": "Não foi possível completar o login. Tente novamente.",
+            "tokenError": "Token de autenticação não encontrado na resposta.",
+            "tryAgain": "Tentar novamente"
+        }
+    },
     "goals": {
         "types": {
             "financial_independence": "Independência Financeira",

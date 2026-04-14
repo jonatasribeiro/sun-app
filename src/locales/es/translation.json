@@ -61,6 +61,71 @@
             "profile": "Perfil"
         }
     },
+    "auth": {
+        "fields": {
+            "name": "Nombre completo",
+            "namePlaceholder": "Tu nombre",
+            "email": "Correo electrónico",
+            "password": "Contraseña",
+            "phone": "Celular",
+            "firstName": "Nombre",
+            "lastName": "Apellido"
+        },
+        "login": {
+            "title": "Bienvenido de nuevo",
+            "subtitle": "Continúa tu viaje en el bosque digital.",
+            "orEmail": "o usa tu correo",
+            "forgot": "¿Olvidaste?",
+            "submit": "Entrar",
+            "noAccount": "¿No tienes una cuenta?",
+            "signUpLink": "Empieza ahora",
+            "security": "Cifrado de extremo a extremo",
+            "error": "Correo o contraseña inválidos. Inténtalo de nuevo."
+        },
+        "signup": {
+            "title": "Comienza tu crecimiento",
+            "subtitle": "Las plantas llevan tiempo, tu cuenta no. Únete a más de 2.400 inversores.",
+            "passwordHint": "Mínimo 6 caracteres",
+            "terms": "Al crear una cuenta, aceptas los",
+            "termsLink": "Términos de Inversión",
+            "and": "y la",
+            "privacyLink": "Política de Privacidad",
+            "submit": "Crear cuenta",
+            "hasAccount": "¿Ya tienes una cuenta?",
+            "backToLogin": "Iniciar sesión",
+            "error": "No se pudo crear tu cuenta. Inténtalo de nuevo.",
+            "errorEmailExists": "Este correo ya está registrado.",
+            "errorWeakPassword": "La contraseña debe tener al menos 6 caracteres."
+        },
+        "forgotPassword": {
+            "title": "Restablecer contraseña",
+            "subtitle": "Ingresa tu correo y te enviaremos un código de verificación.",
+            "subtitleSent": "Código enviado a {{email}}. Revisa tu bandeja de entrada.",
+            "codeLabel": "Código de verificación",
+            "codePlaceholder": "000000",
+            "newPasswordLabel": "Nueva contraseña",
+            "confirmPasswordLabel": "Confirmar nueva contraseña",
+            "submitEmail": "Enviar código",
+            "submitReset": "Restablecer contraseña",
+            "resendHint": "¿No lo recibiste?",
+            "resend": "Reenviar código",
+            "successTitle": "¡Contraseña actualizada!",
+            "successDescription": "Tu contraseña fue actualizada con éxito. Ya puedes iniciar sesión.",
+            "successCta": "Ir al inicio de sesión",
+            "errorNotFound": "Correo no encontrado. Verifica e intenta de nuevo.",
+            "errorCode": "Código inválido o expirado. Solicita uno nuevo.",
+            "errorPasswordMatch": "Las contraseñas no coinciden.",
+            "error": "No se pudo restablecer la contraseña. Inténtalo de nuevo."
+        },
+        "social": {
+            "titleGoogle": "Iniciar con Google",
+            "titleApple": "Iniciar con Apple",
+            "processing": "Autenticando...",
+            "error": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
+            "tokenError": "Token de autenticación no encontrado en la respuesta.",
+            "tryAgain": "Intentar de nuevo"
+        }
+    },
     "goals": {
         "types": {
             "financial_independence": "Independencia Financiera",

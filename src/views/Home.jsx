@@ -28,8 +28,8 @@ export default function Home() {
             style={{ position: "sticky", top: 0, zIndex: 50 }}
           >
             <View className="flex flex-row items-center">
-              <Text className="font-bold text-2xl tracking-tight" style={{ fontFamily: "Plus Jakarta Sans", color: "#F4A523" }}>Fin</Text>
-              <Text className="font-bold text-2xl tracking-tight" style={{ fontFamily: "Plus Jakarta Sans", color: "#2D7A4F" }}>Tree</Text>
+              <Text className="font-headline font-bold text-2xl tracking-tight" style={{ color: "#F4A523" }}>Fin</Text>
+              <Text className="font-headline font-bold text-2xl tracking-tight" style={{ color: "#2D7A4F" }}>Tree</Text>
             </View>
             <Button className="btn btn-ghost btn-circle text-primary">🔔</Button>
           </View>
@@ -45,7 +45,7 @@ export default function Home() {
                 </Text>
               </View>
 
-              <Text render="h1" className="text-5xl font-extrabold leading-tight mb-6 tracking-tight" style={{ fontFamily: "Plus Jakarta Sans", color: "#2D7A4F", lineHeight: 1.1 }}>
+              <Text render="h1" className="font-headline text-5xl font-extrabold leading-tight mb-6 tracking-tight" style={{ color: "#2D7A4F", lineHeight: 1.1 }}>
                 {t("home.hero.title")}
               </Text>
 
@@ -69,7 +69,7 @@ export default function Home() {
 
                 {/* Wide card */}
                 <View className="col-span-2 p-8 rounded-[2rem] overflow-hidden" style={{ backgroundColor: "#f1f4f0" }}>
-                  <Text render="h3" className="text-3xl font-bold text-primary mb-2" style={{ fontFamily: "Plus Jakarta Sans" }}>
+                  <Text render="h3" className="font-headline text-3xl font-bold text-primary mb-2">
                     {t("home.bento.organic.title")}
                   </Text>
                   <Text render="p" className="text-sm mb-6" style={{ color: "#414942" }}>
@@ -89,7 +89,7 @@ export default function Home() {
                 {/* Small card — Sustainable */}
                 <View className="p-6 rounded-[2rem] flex flex-col justify-between" style={{ backgroundColor: "#e8ebe6" }}>
                   <Text className="text-4xl mb-4">🌿</Text>
-                  <Text render="h4" className="text-xl font-bold text-primary" style={{ fontFamily: "Plus Jakarta Sans" }}>
+                  <Text render="h4" className="font-headline text-xl font-bold text-primary">
                     {t("home.bento.sustainable.title")}
                   </Text>
                 </View>
@@ -97,7 +97,7 @@ export default function Home() {
                 {/* Small card — Secure */}
                 <View className="p-6 rounded-[2rem] flex flex-col justify-between" style={{ backgroundColor: "#d3e8d8" }}>
                   <Text className="text-4xl mb-4">🏦</Text>
-                  <Text render="h4" className="text-xl font-bold" style={{ fontFamily: "Plus Jakarta Sans", color: "#134e35" }}>
+                  <Text render="h4" className="font-headline text-xl font-bold" style={{ color: "#134e35" }}>
                     {t("home.bento.secure.title")}
                   </Text>
                 </View>
@@ -116,7 +116,7 @@ export default function Home() {
                   className="absolute inset-0 flex flex-col justify-end p-8"
                   style={{ background: "linear-gradient(to top, rgba(9,97,56,0.8), transparent)" }}
                 >
-                  <Text render="h2" className="text-3xl font-bold text-white mb-2" style={{ fontFamily: "Plus Jakarta Sans" }}>
+                  <Text render="h2" className="font-headline text-3xl font-bold text-white mb-2">
                     {t("home.visual.title")}
                   </Text>
                   <Text render="p" className="text-sm" style={{ color: "rgba(255,255,255,0.8)" }}>
@@ -136,7 +136,7 @@ export default function Home() {
               <Text render="p" className="font-medium mb-8" style={{ color: "#414942" }}>
                 {t("home.testimonial.count")}
               </Text>
-              <Text render="h3" className="text-2xl font-bold text-primary italic" style={{ fontFamily: "Plus Jakarta Sans" }}>
+              <Text render="h3" className="font-headline text-2xl font-bold text-primary italic">
                 {t("home.testimonial.quote")}
               </Text>
               <Text render="p" className="mt-4 text-sm" style={{ color: "#717970" }}>
@@ -148,7 +148,7 @@ export default function Home() {
             <View className="px-6 pb-8">
               <View className="rounded-[2rem] p-10 flex flex-col items-center relative overflow-hidden" style={{ backgroundColor: "#2D7A4F" }}>
                 <Text className="text-8xl opacity-20" style={{ position: "absolute", top: 16, right: 16 }}>🌱</Text>
-                <Text render="h2" className="text-3xl font-bold text-white mb-4 text-center" style={{ fontFamily: "Plus Jakarta Sans" }}>
+                <Text render="h2" className="font-headline text-3xl font-bold text-white mb-4 text-center">
                   {t("home.finalCta.title")}
                 </Text>
                 <Button className="btn w-full rounded-full font-extrabold text-lg py-4 border-none" style={{ backgroundColor: "#ffffff", color: "#2D7A4F" }}>

@@ -1,5 +1,6 @@
 import { createContext } from "react";
 import AuthProvider from "./Auth";
+import "@/assets/styles/global.css";
 
 const MainContext = createContext({});
 

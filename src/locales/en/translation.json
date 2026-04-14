@@ -61,6 +61,71 @@
             "profile": "Profile"
         }
     },
+    "auth": {
+        "fields": {
+            "name": "Full name",
+            "namePlaceholder": "Your name",
+            "email": "Email Address",
+            "password": "Password",
+            "phone": "Phone number",
+            "firstName": "First Name",
+            "lastName": "Last Name"
+        },
+        "login": {
+            "title": "Welcome back",
+            "subtitle": "Continue your journey in the digital grove.",
+            "orEmail": "or use email",
+            "forgot": "Forgot?",
+            "submit": "Enter the Grove",
+            "noAccount": "Don't have an account?",
+            "signUpLink": "Start Your Growth",
+            "security": "End-to-End Encryption Secured",
+            "error": "Invalid email or password. Please try again."
+        },
+        "signup": {
+            "title": "Start Your Growth",
+            "subtitle": "Plants take time, your account shouldn't. Join 2,400+ investors today.",
+            "passwordHint": "Minimum 6 characters",
+            "terms": "By creating an account, you agree to the",
+            "termsLink": "Investment Terms",
+            "and": "and",
+            "privacyLink": "Privacy Policy",
+            "submit": "Create Account",
+            "hasAccount": "Already have an account?",
+            "backToLogin": "Sign in",
+            "error": "Could not create your account. Please try again.",
+            "errorEmailExists": "This email is already registered.",
+            "errorWeakPassword": "Password must be at least 6 characters."
+        },
+        "forgotPassword": {
+            "title": "Reset password",
+            "subtitle": "Enter your email and we'll send you a verification code.",
+            "subtitleSent": "Code sent to {{email}}. Check your inbox.",
+            "codeLabel": "Verification code",
+            "codePlaceholder": "000000",
+            "newPasswordLabel": "New password",
+            "confirmPasswordLabel": "Confirm new password",
+            "submitEmail": "Send code",
+            "submitReset": "Reset password",
+            "resendHint": "Didn't receive it?",
+            "resend": "Resend code",
+            "successTitle": "Password updated!",
+            "successDescription": "Your password has been updated successfully. You can now sign in.",
+            "successCta": "Go to login",
+            "errorNotFound": "Email not found. Please check and try again.",
+            "errorCode": "Invalid or expired code. Request a new one.",
+            "errorPasswordMatch": "Passwords do not match.",
+            "error": "Could not reset your password. Please try again."
+        },
+        "social": {
+            "titleGoogle": "Sign in with Google",
+            "titleApple": "Sign in with Apple",
+            "processing": "Authenticating...",
+            "error": "Could not complete login. Please try again.",
+            "tokenError": "Authentication token not found in response.",
+            "tryAgain": "Try again"
+        }
+    },
     "goals": {
         "types": {
             "financial_independence": "Financial Independence",

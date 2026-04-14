@@ -15,7 +15,7 @@ export default function HeaderComponent(props) {
                 <Image src={ArrowLeft} width={18} height={18} />
             </Button>
         )}
-        <Text render="h2" className="text-2xl font-bold text-primary" style={{ fontFamily: "Plus Jakarta Sans" }}>
+        <Text render="h2" className="font-headline text-2xl font-bold text-primary">
             {props.title || "FinTree"}
         </Text>
     </View>
