@@ -158,12 +158,72 @@
             "monthlyQuestion": "What is your expected monthly net income?",
             "targetQuestion": "What is the total value of your goal?",
             "monthlyHint": "Monthly net value you expect to receive.",
+            "patrimonyQuestion": "How much do you need to accumulate?",
+            "patrimonyHint": "Enter the total wealth for this goal. The allocation strategy comes next.",
             "next": "Next",
             "submit": "Create Goal",
             "error": "Could not create the goal. Please try again.",
             "successTitle": "Goal created!",
             "successDescription": "Your seed has been planted. Now let's grow it together.",
             "successCta": "See my goals"
+        },
+        "detail": {
+            "title": "Goal",
+            "untitled": "Goal",
+            "error": "Could not open this goal.",
+            "retry": "Try again",
+            "missing": "We could not find this goal.",
+            "backToList": "Back to goals",
+            "targetLabel": "Target amount",
+            "dateLabel": "When",
+            "horizonLabel": "Horizon",
+            "strategyTitle": "Path",
+            "strategyError": "Could not load the strategy for this goal.",
+            "strategyEmptyTitle": "No strategy yet",
+            "strategyEmptyDescription": "A goal without a path is only a wish. Choose an allocation so you know how to get there with less surprise.",
+            "strategyCta": "Choose strategy",
+            "strategyChange": "Change strategy",
+            "strategyNote": "This mix is the goal's target. When the portfolio drifts from it, FinTree explains the adjustment — and only proceeds after you confirm.",
+            "frequencyLabel": "Rebalancing"
+        },
+        "horizons": {
+            "SHORT_TERM": "Short term",
+            "MID_TERM": "Medium term",
+            "LONG_TERM": "Long term"
+        },
+        "status": {
+            "ACTIVE": "In progress",
+            "PAUSED": "Paused",
+            "COMPLETED": "Completed"
+        }
+    },
+    "strategies": {
+        "pick": {
+            "title": "Choose a strategy",
+            "subtitle": "These allocations can be applied to your goal. Nothing is bought right now.",
+            "error": "Could not load strategies.",
+            "retry": "Try again",
+            "emptyTitle": "No published strategies",
+            "emptyDescription": "When an analyst publishes a path, it shows up here for you to apply to the goal.",
+            "apply": "Apply to this goal",
+            "applyError": "Could not link this strategy. Please try again."
+        },
+        "risk": {
+            "CONSERVADOR": "Conservative",
+            "MODERADO": "Moderate",
+            "ARROJADO": "Bold"
+        },
+        "frequency": {
+            "MONTHLY": "Monthly",
+            "QUARTERLY": "Quarterly",
+            "ANNUALLY": "Yearly"
+        },
+        "assetClasses": {
+            "RENDA_FIXA": "Fixed income",
+            "ACOES": "Equities",
+            "FII": "Real estate funds",
+            "EXTERIOR": "International",
+            "CRIPTO": "Crypto"
         }
     },
     "productList": {

@@ -158,12 +158,72 @@
             "monthlyQuestion": "¿Cuál es tu expectativa de ingreso neto mensual?",
             "targetQuestion": "¿Cuál es el valor total de tu objetivo?",
             "monthlyHint": "Valor neto mensual que esperas recibir.",
+            "patrimonyQuestion": "¿Cuánto necesitas acumular?",
+            "patrimonyHint": "Indica el patrimonio total de este objetivo. La estrategia de asignación viene después.",
             "next": "Siguiente",
             "submit": "Crear Objetivo",
             "error": "No se pudo crear el objetivo. Inténtalo de nuevo.",
             "successTitle": "¡Objetivo creado!",
             "successDescription": "Tu semilla ha sido plantada. Ahora la haremos crecer juntos.",
             "successCta": "Ver mis objetivos"
+        },
+        "detail": {
+            "title": "Objetivo",
+            "untitled": "Objetivo",
+            "error": "No se pudo abrir este objetivo.",
+            "retry": "Intentar de nuevo",
+            "missing": "No encontramos este objetivo.",
+            "backToList": "Volver a los objetivos",
+            "targetLabel": "Valor objetivo",
+            "dateLabel": "Cuándo",
+            "horizonLabel": "Horizonte",
+            "strategyTitle": "Camino",
+            "strategyError": "No se pudo cargar la estrategia de este objetivo.",
+            "strategyEmptyTitle": "Aún sin estrategia",
+            "strategyEmptyDescription": "Un objetivo sin camino es solo un deseo. Elige una asignación para saber cómo llegar con menos sobresaltos.",
+            "strategyCta": "Elegir estrategia",
+            "strategyChange": "Cambiar estrategia",
+            "strategyNote": "Esta mezcla es el objetivo de la meta. Cuando la cartera se aleje de ella, FinTree explica el ajuste — y solo sigue después de tu confirmación.",
+            "frequencyLabel": "Rebalanceo"
+        },
+        "horizons": {
+            "SHORT_TERM": "Corto plazo",
+            "MID_TERM": "Mediano plazo",
+            "LONG_TERM": "Largo plazo"
+        },
+        "status": {
+            "ACTIVE": "En curso",
+            "PAUSED": "En pausa",
+            "COMPLETED": "Concluido"
+        }
+    },
+    "strategies": {
+        "pick": {
+            "title": "Elegir estrategia",
+            "subtitle": "Estas asignaciones pueden aplicarse a tu objetivo. Ahora no se compra nada.",
+            "error": "No se pudieron cargar las estrategias.",
+            "retry": "Intentar de nuevo",
+            "emptyTitle": "Ninguna estrategia publicada",
+            "emptyDescription": "Cuando un analista publique un camino, aparecerá aquí para aplicarlo al objetivo.",
+            "apply": "Aplicar a este objetivo",
+            "applyError": "No se pudo vincular esta estrategia. Inténtalo de nuevo."
+        },
+        "risk": {
+            "CONSERVADOR": "Conservador",
+            "MODERADO": "Moderado",
+            "ARROJADO": "Audaz"
+        },
+        "frequency": {
+            "MONTHLY": "Mensual",
+            "QUARTERLY": "Trimestral",
+            "ANNUALLY": "Anual"
+        },
+        "assetClasses": {
+            "RENDA_FIXA": "Renta fija",
+            "ACOES": "Acciones",
+            "FII": "Fondos inmobiliarios",
+            "EXTERIOR": "Exterior",
+            "CRIPTO": "Cripto"
         }
     },
     "productList": {
