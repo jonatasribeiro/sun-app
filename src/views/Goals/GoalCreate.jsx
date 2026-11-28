@@ -1,23 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "eitri-i18n";
 import Eitri from "eitri-bifrost";
-import ArrowLeft from "../../assets/icons/arrow-left.svg";
-import { Page, View, Text, Button, TextInput, Loading } from "eitri-luminus";
+import { View, Text, Button, TextInput, Loading } from "eitri-luminus";
 import GoalsService from "@/services/GoalsService";
 import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
+import { GOAL_PRESENTATION, buildCreateObjective, isIncomeGoal } from "@/services/objectivePlan";
 
-const GOAL_TYPES = [
-  { key: "financial_independence", emoji: "🌳", color: "#096138" },
-  { key: "retirement",             emoji: "🌅", color: "#2D7A4F" },
-  { key: "real_estate",            emoji: "🏡", color: "#754b00" },
-  { key: "vehicle",                emoji: "🚗", color: "#9B5E00" },
-  { key: "travel",                 emoji: "✈️",  color: "#306ee8" },
-  { key: "education",              emoji: "📚", color: "#22577a" },
-  { key: "secret",                 emoji: "🤫", color: "#414942" },
-];
-
-// Goal types where we ask for expected monthly income instead of total value
-const INCOME_BASED = ["financial_independence", "retirement"];
+const GOAL_TYPES = Object.entries(GOAL_PRESENTATION).map(([key, meta]) => ({ key, ...meta }));
 
 const STEP = { TYPE: 0, TIMELINE: 1, VALUE: 2, SUCCESS: 3 };
 
@@ -32,7 +21,7 @@ export default function GoalCreate() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const isIncomeBased = INCOME_BASED.includes(selectedType);
+  const isIncomeBased = isIncomeGoal(selectedType);
 
   function handleSelectType(key) {
     setSelectedType(key);
@@ -48,15 +37,19 @@ export default function GoalCreate() {
     if (!amount || Number(amount) <= 0) return;
     setLoading(true);
     setError(null);
+    const payload = buildCreateObjective({
+      goalKey: selectedType,
+      timelineValue,
+      timelineUnit,
+      targetAmount: amount,
+    });
+    if (!payload) {
+      setLoading(false);
+      setError(t("goals.create.error"));
+      return;
+    }
     try {
-      await GoalsService.create({
-        type: selectedType,
-        timelineValue: Number(timelineValue),
-        timelineUnit,
-        ...(isIncomeBased
-          ? { monthlyAmount: Number(amount) }
-          : { targetAmount: Number(amount) }),
-      });
+      await GoalsService.create(payload);
       setStep(STEP.SUCCESS);
     } catch {
       setError(t("goals.create.error"));
@@ -206,7 +199,7 @@ export default function GoalCreate() {
 
           <Text render="p" className="text-base mb-6" style={{ color: "#414942" }}>
             {isIncomeBased
-              ? t("goals.create.monthlyQuestion")
+              ? t("goals.create.patrimonyQuestion")
               : t("goals.create.targetQuestion")}
           </Text>
 
@@ -226,7 +219,7 @@ export default function GoalCreate() {
 
           {isIncomeBased && (
             <Text render="p" className="text-sm mb-8" style={{ color: "#717970" }}>
-              {t("goals.create.monthlyHint")}
+              {t("goals.create.patrimonyHint")}
             </Text>
           )}
 

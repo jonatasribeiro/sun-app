@@ -1,19 +1,10 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "eitri-i18n";
 import Eitri from "eitri-bifrost";
-import { Page, View, Text, Button, Skeleton } from "eitri-luminus";
-import TabBarComponent from "@/components/TabBarComponent";
+import { View, Text, Button, Skeleton } from "eitri-luminus";
+import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
 import GoalsService from "@/services/GoalsService";
-
-const GOAL_META = {
-  financial_independence: { emoji: "🌳", color: "#096138" },
-  retirement:             { emoji: "🌅", color: "#2D7A4F" },
-  real_estate:            { emoji: "🏡", color: "#754b00" },
-  vehicle:                { emoji: "🚗", color: "#9B5E00" },
-  travel:                 { emoji: "✈️",  color: "#306ee8" },
-  education:              { emoji: "📚", color: "#22577a" },
-  secret:                 { emoji: "🤫", color: "#414942" },
-};
+import { isKnownGoal, objectiveId, presentationFor } from "@/services/objectivePlan";
 
 export default function GoalsList() {
   const { t, i18n } = useTranslation();
@@ -28,8 +19,9 @@ export default function GoalsList() {
   async function fetchGoals() {
     try {
       setLoading(true);
+      setError(false);
       const data = await GoalsService.list();
-      setGoals(data ?? []);
+      setGoals(Array.isArray(data) ? data : []);
     } catch {
       setError(true);
     } finally {
@@ -37,11 +29,24 @@ export default function GoalsList() {
     }
   }
 
+  function formatDate(value) {
+    if (!value) return null;
+    const date = new Date(`${String(value).slice(0, 10)}T12:00:00`);
+    if (Number.isNaN(date.getTime())) return null;
+    return new Intl.DateTimeFormat(i18n.language ?? "pt-BR", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(date);
+  }
+
   function formatCurrency(value) {
-    return Intl.NumberFormat(i18n.language ?? "pt-BR", {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return "—";
+    return new Intl.NumberFormat(i18n.language ?? "pt-BR", {
       style: "currency",
       currency: "BRL",
-    }).format(value);
+    }).format(number);
   }
 
   function goToCreate() {
@@ -52,7 +57,7 @@ export default function GoalsList() {
       <DefaultWrapperForDev title={t('goals.list.title')}>
 
       {/* Header */}
-      <View className="px-6 pt-12 pb-4">
+      <View className="px-6 pb-2">
 
         <Text render="p" className="text-base mt-1" style={{ color: "#414942" }}>
           {t("goals.list.subtitle")}
@@ -106,15 +111,18 @@ export default function GoalsList() {
         {!loading && !error && goals.length > 0 && (
           <View className="flex flex-col gap-4 mt-4">
             {goals.map((goal) => {
-              const meta = GOAL_META[goal.type] ?? { emoji: "🎯", color: "#096138" };
+              const id = objectiveId(goal);
+              const meta = presentationFor(goal.title);
+              const name = isKnownGoal(goal.title) ? t(`goals.types.${goal.title}`) : (goal.title || t("goals.detail.untitled"));
+              const when = formatDate(goal.targetDate);
+              const horizon = goal.type ? t(`goals.horizons.${goal.type}`) : null;
               return (
                 <View
-                  key={goal.id}
+                  key={id ?? name}
                   className="flex flex-row items-center p-5 rounded-[1.5rem] gap-4"
                   style={{ backgroundColor: "#ffffff", boxShadow: "0 12px 32px -4px rgba(27,108,66,0.08)" }}
-                  onClick={() => Eitri.navigation.navigate({ path: "/Goals/GoalDetail", params: { id: goal.id } })}
+                  onClick={() => Eitri.navigation.navigate({ path: "/Goals/GoalDetail", params: { id } })}
                 >
-                  {/* Icon */}
                   <View
                     className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: meta.color + "18" }}
@@ -122,19 +130,18 @@ export default function GoalsList() {
                     <Text className="text-2xl">{meta.emoji}</Text>
                   </View>
 
-                  {/* Info */}
                   <View className="flex flex-col flex-1">
                     <Text render="h4" className="font-headline font-bold text-base" style={{ color: "#1A1C1C" }}>
-                      {t(`goals.types.${goal.type}`)}
+                      {name}
                     </Text>
                     <Text render="p" className="text-sm mt-0.5" style={{ color: "#414942" }}>
-                      {goal.targetAmount
-                        ? formatCurrency(goal.targetAmount)
-                        : `${formatCurrency(goal.monthlyAmount)}/mês`}
+                      {formatCurrency(goal.targetAmount)}
                     </Text>
-                    <Text render="p" className="text-xs mt-1" style={{ color: "#717970" }}>
-                      {goal.timelineValue} {t(`goals.units.${goal.timelineUnit}`)}
-                    </Text>
+                    {(when || horizon) && (
+                      <Text render="p" className="text-xs mt-1" style={{ color: "#717970" }}>
+                        {[when, horizon].filter(Boolean).join(" · ")}
+                      </Text>
+                    )}
                   </View>
 
                   <Text style={{ color: "#BFC9BF" }}>›</Text>
