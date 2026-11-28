@@ -88,6 +88,20 @@ describe("portfolioHome", () => {
     expect(byMarket.map((group) => group.marketId)).toEqual(["acoes", "fii"]);
   });
 
+  test("leaves cost and day gain blank when the B3 close has no average price", () => {
+    const summary = summarize([{
+      ticker: "PETR4",
+      invested: null,
+      currentValue: 3850,
+      gainAmount: null,
+      dayGainAmount: null,
+    }]);
+    expect(summary.currentValue).toBe(3850);
+    expect(summary.invested).toBeNull();
+    expect(summary.gainAmount).toBeNull();
+    expect(summary.dayGainPercent).toBeNull();
+  });
+
   test("adds a named carteira and ignores a blank name", () => {
     expect(createGroup([], "  Reserva  ")).toEqual([{ id: "group-1-7", name: "Reserva" }]);
     expect(createGroup([], "   ")).toEqual([]);

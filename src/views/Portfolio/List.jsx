@@ -1,8 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "eitri-i18n";
+import Eitri from "eitri-bifrost";
 import { View, Text, Button, TextInput } from "eitri-luminus";
 import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
 import EquityMenu from "@/components/EquityMenu";
+import EquityService from "@/services/EquityService";
+import { earningFromB3, errorCode, positionFromB3 } from "@/services/b3Book";
+import { mergeServerEarnings } from "@/services/earningsBook";
 import {
   EMPTY_FILTER,
   MARKET_IDS,
@@ -23,6 +27,8 @@ export default function PortfolioList() {
   const [cardView, setCardView] = useState(false);
   const [groupName, setGroupName] = useState("");
   const [notice, setNotice] = useState("");
+  const [b3, setB3] = useState(null);
+  const [documentNumber, setDocumentNumber] = useState("");
 
   const language = i18n.language ?? "pt-BR";
   const visiblePositions = useMemo(() => applyFilters(book.positions, filter), [book.positions, filter]);
@@ -33,6 +39,47 @@ export default function PortfolioList() {
   );
   const filterCount = activeFilterCount(filter);
   const brokers = [...new Set(book.positions.map((position) => position.broker).filter(Boolean))];
+
+  useEffect(() => {
+    loadB3();
+  }, []);
+
+  async function loadB3() {
+    try {
+      const [positions, earnings, status] = await Promise.all([
+        EquityService.positions(),
+        EquityService.earnings(),
+        EquityService.linkStatus(),
+      ]);
+      setBook((current) => ({ ...current, positions: positions.map(positionFromB3) }));
+      setB3(status);
+      mergeServerEarnings((earnings || []).map(earningFromB3));
+    } catch {
+      // The list stays empty until the session can reach the API.
+    }
+  }
+
+  async function authorizeB3() {
+    try {
+      const status = await EquityService.link(documentNumber);
+      setB3(status);
+      if (status.optInUrl) await openB3(status.optInUrl);
+      else setNotice(t("portfolio.b3.optInMissing"));
+    } catch (error) {
+      setNotice(t(b3Message(errorCode(error))));
+    }
+  }
+
+  async function syncB3() {
+    try {
+      const status = await EquityService.sync();
+      setB3(status);
+      await loadB3();
+      setNotice(t("portfolio.b3.synced", { positions: status.positionsCount, earnings: status.earningsCount }));
+    } catch (error) {
+      setNotice(t(b3Message(errorCode(error))));
+    }
+  }
 
   function toggle(name) {
     setNotice("");
@@ -83,18 +130,18 @@ export default function PortfolioList() {
         )}
 
         <View className="grid grid-cols-2 gap-3 mt-4">
-          <SummaryCard label={t("portfolio.home.invested")} value={money(summary.invested, language)} />
-          <SummaryCard label={t("portfolio.home.current")} value={money(summary.currentValue, language)} />
+          <SummaryCard label={t("portfolio.home.invested")} value={amount(summary.invested, language)} />
+          <SummaryCard label={t("portfolio.home.current")} value={amount(summary.currentValue, language)} />
           <SummaryCard
             label={t("portfolio.home.gain")}
-            percent={percent(summary.gainPercent, language)}
-            value={money(summary.gainAmount, language)}
+            percent={share(summary.gainPercent, language)}
+            value={amount(summary.gainAmount, language)}
             tone={tone(summary.gainAmount)}
           />
           <SummaryCard
             label={t("portfolio.home.dayGain")}
-            percent={percent(summary.dayGainPercent, language)}
-            value={money(summary.dayGainAmount, language)}
+            percent={share(summary.dayGainPercent, language)}
+            value={amount(summary.dayGainAmount, language)}
             tone={tone(summary.dayGainAmount)}
           />
         </View>
@@ -217,7 +264,33 @@ export default function PortfolioList() {
 
         {panel === "help" && <Note text={t("portfolio.home.help")} />}
         {panel === "notifications" && <Note text={t("portfolio.home.noNotifications")} />}
-        {panel === "b3" && <Note text={t("portfolio.home.b3")} />}
+        {panel === "b3" && (
+          <View className="mt-4 p-4 rounded-2xl bg-white flex flex-col gap-3">
+            <Text className="font-headline font-bold">{t("portfolio.b3.title")}</Text>
+            <Text render="p" className="text-sm" style={{ color: "#414942" }}>{t("portfolio.b3.explain")}</Text>
+            {b3?.referenceDate && (
+              <Text className="text-sm" style={{ color: "#1A365D" }}>
+                {t("portfolio.b3.reference", { date: b3.referenceDate })}
+              </Text>
+            )}
+            <TextInput
+              value={documentNumber}
+              placeholder={t("portfolio.b3.document")}
+              onChange={(event) => setDocumentNumber(event.target.value)}
+            />
+            <Button className="btn rounded-full border-none text-white bg-[#F15A24]" onClick={authorizeB3}>
+              {t("portfolio.b3.authorize")}
+            </Button>
+            <Button className="btn btn-primary rounded-full" onClick={syncB3}>
+              {t("portfolio.b3.sync")}
+            </Button>
+            {b3?.maskedDocument && (
+              <Text className="text-xs" style={{ color: "#717970" }}>
+                {t("portfolio.b3.linked", { document: b3.maskedDocument })}
+              </Text>
+            )}
+          </View>
+        )}
         {panel === "market" && <Note text={t("portfolio.home.marketSummary", { value: percent(summary.dayGainPercent, language) })} />}
         {filter.positionDate && <Note text={t("portfolio.home.historicalNote")} />}
 
@@ -257,7 +330,7 @@ export default function PortfolioList() {
                 {group.name || (group.marketId ? t(`portfolio.markets.${group.marketId}`) : t("portfolio.home.defaultGroup"))}
               </Text>
               <Text className="font-headline font-bold" style={{ color: tone(group.summary.gainAmount) }}>
-                {percent(group.summary.gainPercent, language)}
+                {share(group.summary.gainPercent, language)}
               </Text>
             </View>
             <View className={cardView ? "grid grid-cols-2 gap-3" : "flex flex-col gap-3"}>
@@ -290,14 +363,14 @@ function PositionCard({ position, language, t }) {
       <View className="flex flex-row justify-between">
         <Text className="font-headline font-bold">{position.ticker}</Text>
         <Text className="font-headline font-bold" style={{ color: tone(position.gainAmount) }}>
-          {percent((Number(position.invested) ? (Number(position.gainAmount) / Number(position.invested)) * 100 : 0), language)}
+          {share(position.invested ? (Number(position.gainAmount) / Number(position.invested)) * 100 : null, language)}
         </Text>
       </View>
-      <Metric label={t("portfolio.columns.price")} value={money(position.price, language)} />
-      <Metric label={t("portfolio.columns.change")} value={percent(position.changePercent, language)} color={tone(position.changePercent)} />
+      <Metric label={t("portfolio.columns.price")} value={amount(position.price, language)} />
+      <Metric label={t("portfolio.columns.change")} value={share(position.changePercent, language)} color={tone(position.changePercent)} />
       <Metric label={t("portfolio.columns.quantity")} value={String(position.quantity)} />
-      <Metric label={t("portfolio.columns.average")} value={money(position.averagePrice, language)} />
-      <Metric label={t("portfolio.columns.result")} value={money(position.gainAmount, language)} color={tone(position.gainAmount)} />
+      <Metric label={t("portfolio.columns.average")} value={amount(position.averagePrice, language)} />
+      <Metric label={t("portfolio.columns.result")} value={amount(position.gainAmount, language)} color={tone(position.gainAmount)} />
     </View>
   );
 }
@@ -338,6 +411,35 @@ function Note({ text }) {
       <Text render="p" className="text-sm" style={{ color: "#1A365D" }}>{text}</Text>
     </View>
   );
+}
+
+function amount(value, language) {
+  if (value == null) return "—";
+  return money(value, language);
+}
+
+function share(value, language) {
+  if (value == null) return "—";
+  return percent(value, language);
+}
+
+async function openB3(url) {
+  const navigation = Eitri.navigation || {};
+  if (typeof navigation.openBrowser === "function") {
+    await navigation.openBrowser({ url });
+    return;
+  }
+  if (typeof Eitri.openUrl === "function") {
+    await Eitri.openUrl({ url });
+  }
+}
+
+function b3Message(code) {
+  if (code === "INVALID_DOCUMENT") return "portfolio.b3.invalidDocument";
+  if (code === "B3_NOT_CONFIGURED" || code === "B3_CERTIFICATE_MISSING") return "portfolio.b3.notConfigured";
+  if (code === "B3_CONSENT_REQUIRED") return "portfolio.b3.consentRequired";
+  if (code === "NOT_FOUND") return "portfolio.b3.authorizeFirst";
+  return "portfolio.b3.failed";
 }
 
 function money(value, language) {

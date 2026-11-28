@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useServerEarnings } from "@/services/useEquityBook";
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button } from "eitri-luminus";
 import EarningsTabs from "@/components/EarningsTabs";
@@ -14,6 +15,7 @@ export default function EarningsGrid() {
   const [type, setType] = useState("");
   const [earnings, setEarnings] = useState(listEarnings);
 
+  useServerEarnings();
   useEffect(() => subscribeEarnings(setEarnings), []);
 
   const grid = useMemo(

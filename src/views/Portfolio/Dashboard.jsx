@@ -3,8 +3,10 @@ import { useTranslation } from "eitri-i18n";
 import { View, Text, Button } from "eitri-luminus";
 import EquityChrome from "@/components/EquityChrome";
 import { ACCUMULATED_SERIES, ALLOCATION_GROUPS, CHART_MODES, GROWTH_SERIES } from "@/services/equityArea";
+import { allocationTotals } from "@/services/b3Book";
 import { listEarnings, subscribeEarnings } from "@/services/earningsBook";
 import { summarize } from "@/services/portfolioHome";
+import { useServerEarnings, useServerPositions } from "@/services/useEquityBook";
 import { money, percent } from "@/views/Portfolio/format";
 
 export default function PortfolioDashboard() {
@@ -13,10 +15,17 @@ export default function PortfolioDashboard() {
   const [mode, setMode] = useState("money");
   const [allocation, setAllocation] = useState("market");
   const [allocationValue, setAllocationValue] = useState("current");
+  const [positions, setPositions] = useState([]);
   const [earnings, setEarnings] = useState(listEarnings);
-  const book = summarize([]);
+  const book = summarize(positions);
   const earningsTotal = earnings.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
+  const splitField = allocation === "broker" ? "broker" : "marketId";
+  const canSplit = allocationValue === "current" && (allocation === "market" || allocation === "broker");
+  const split = canSplit ? allocationTotals(positions, splitField) : [];
+  const referenceDate = positions.find((position) => position.referenceDate)?.referenceDate;
 
+  useServerPositions(setPositions);
+  useServerEarnings();
   useEffect(() => subscribeEarnings(setEarnings), []);
 
   return (
@@ -33,12 +42,17 @@ export default function PortfolioDashboard() {
       <Note text={t(`portfolio.dashboard.modeHelp.${mode}`)} />
 
       <View className="grid grid-cols-2 gap-3 mt-4">
-        <Card label={t("portfolio.home.invested")} value={money(book.invested, language)} />
-        <Card label={t("portfolio.home.current")} value={money(book.currentValue, language)} />
-        <Card label={t("portfolio.home.gain")} value={money(book.gainAmount, language)} />
-        <Card label={t("portfolio.dashboard.openResult")} value={money(0, language)} />
+        {referenceDate && (
+          <Text className="text-sm mt-3" style={{ color: "#1A365D" }}>
+            {t("portfolio.b3.reference", { date: referenceDate })}
+          </Text>
+        )}
+        <Card label={t("portfolio.home.invested")} value={plain(book.invested, language)} />
+        <Card label={t("portfolio.home.current")} value={plain(book.currentValue, language)} />
+        <Card label={t("portfolio.home.gain")} value={plain(book.gainAmount, language)} />
+        <Card label={t("portfolio.dashboard.openResult")} value="—" />
         <Card label={t("portfolio.menu.earnings")} value={money(earningsTotal, language)} />
-        <Card label={t("portfolio.home.dayGain")} value={percent(book.dayGainPercent, language)} />
+        <Card label={t("portfolio.home.dayGain")} value={book.dayGainPercent == null ? "—" : percent(book.dayGainPercent, language)} />
       </View>
 
       <Section title={t("portfolio.dashboard.growthTitle")}>
@@ -84,9 +98,20 @@ export default function PortfolioDashboard() {
             />
           ))}
         </View>
-        <Text render="p" className="text-sm mt-3" style={{ color: "#414942" }}>
-          {t("portfolio.dashboard.allocationEmpty")}
-        </Text>
+        {split.length === 0 && (
+          <Text render="p" className="text-sm mt-3" style={{ color: "#414942" }}>
+            {allocationValue === "invested"
+              ? t("portfolio.dashboard.allocationCost")
+              : (canSplit ? t("portfolio.dashboard.allocationEmpty") : t("portfolio.dashboard.allocationUnavailable"))}
+          </Text>
+        )}
+        {split.map((item) => (
+          <Metric
+            key={item.id}
+            label={splitField === "marketId" ? t(`portfolio.markets.${item.id}`) : item.id}
+            value={money(item.total, language)}
+          />
+        ))}
       </Section>
 
       <Section title={t("portfolio.dashboard.openPositions")}>
@@ -146,6 +171,11 @@ function Choice({ label, active, onClick }) {
       {label}
     </Button>
   );
+}
+
+function plain(value, language) {
+  if (value == null) return "—";
+  return money(value, language);
 }
 
 function Note({ text }) {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useServerEarnings } from "@/services/useEquityBook";
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button, TextInput } from "eitri-luminus";
 import EarningsTabs from "@/components/EarningsTabs";
@@ -22,6 +23,7 @@ export default function EarningsDashboard() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState({ ticker: "", type: "", minDate: "", maxDate: "" });
 
+  useServerEarnings();
   useEffect(() => subscribeEarnings(setEarnings), []);
 
   const summary = useMemo(() => summarizeEarnings(earnings, 0), [earnings]);

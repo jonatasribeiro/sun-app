@@ -22,6 +22,14 @@ export function addEarning(draft) {
   return earning;
 }
 
+export function mergeServerEarnings(rows) {
+  const local = earnings.filter((item) => String(item.id).startsWith("earning-"));
+  const incoming = Array.isArray(rows) ? rows : [];
+  earnings = [...incoming, ...local];
+  publish();
+  return earnings;
+}
+
 export function removeEarning(id) {
   earnings = earnings.filter((item) => item.id !== id);
   publish();

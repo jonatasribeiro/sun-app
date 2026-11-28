@@ -53,18 +53,18 @@ export function applyFilters(positions, filter) {
 }
 
 export function summarize(positions) {
-  const invested = sum(positions, "invested");
-  const currentValue = sum(positions, "currentValue");
-  const gainAmount = sum(positions, "gainAmount");
-  const dayGainAmount = sum(positions, "dayGainAmount");
-  const previous = currentValue - dayGainAmount;
+  const invested = knownSum(positions, "invested");
+  const currentValue = knownSum(positions, "currentValue");
+  const gainAmount = knownSum(positions, "gainAmount");
+  const dayGainAmount = knownSum(positions, "dayGainAmount");
+  const previous = dayGainAmount == null || currentValue == null ? null : currentValue - dayGainAmount;
   return {
     invested,
     currentValue,
     gainAmount,
-    gainPercent: invested ? (gainAmount / invested) * 100 : 0,
+    gainPercent: invested == null || gainAmount == null ? null : (invested ? (gainAmount / invested) * 100 : 0),
     dayGainAmount,
-    dayGainPercent: previous ? (dayGainAmount / previous) * 100 : 0,
+    dayGainPercent: previous ? (dayGainAmount / previous) * 100 : (previous == null ? null : 0),
   };
 }
 
@@ -112,6 +112,11 @@ export function createGroup(groups, name) {
   const trimmed = String(name || "").trim();
   if (!trimmed) return groups;
   return [...groups, { id: `group-${groups.length + 1}-${trimmed.length}`, name: trimmed }];
+}
+
+function knownSum(positions, field) {
+  if (positions.some((position) => position[field] == null)) return null;
+  return sum(positions, field);
 }
 
 function sum(positions, field) {

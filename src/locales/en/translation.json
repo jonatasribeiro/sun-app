@@ -259,6 +259,8 @@
             "accumulatedHelp": "Accumulated return adds, in reais, the result of trades over time.",
             "allocationTitle": "Investments by",
             "allocationEmpty": "No positions to split.",
+            "allocationUnavailable": "Sector, portfolio and REIT segment are not in the B3 position file.",
+            "allocationCost": "Invested value is not in the position file. B3 sends the closing value.",
             "openPositions": "Open positions",
             "openEmpty": "No open positions.",
             "latestEarnings": "Latest dividends",
@@ -355,6 +357,22 @@
                 "nov": "Nov",
                 "dec": "Dec"
             }
+        },
+        "b3": {
+            "title": "B3 account",
+            "explain": "Positions, the closing price and dividends come from the B3 investor area, with yesterday's balance. You authorize it with your CPF on B3's site. The password never comes into FinTree.",
+            "document": "CPF",
+            "authorize": "Authorize on B3",
+            "sync": "Refresh from B3",
+            "reference": "Close of {{date}}. Today's session is not included yet.",
+            "linked": "Linked CPF: {{document}}",
+            "optInMissing": "The authorization link comes in the B3 access package. The CPF is saved for the next refresh.",
+            "invalidDocument": "Enter a valid CPF. The B3 password does not come here.",
+            "notConfigured": "The B3 access package is not on the server yet. Without it, the query does not run.",
+            "consentRequired": "B3 has not released this CPF yet. Finish authorization in the investor area and refresh again.",
+            "authorizeFirst": "Authorize the CPF before refreshing.",
+            "synced": "B3 returned {{positions}} positions and {{earnings}} dividends.",
+            "failed": "Could not refresh from B3."
         }
     },
     "productList": {

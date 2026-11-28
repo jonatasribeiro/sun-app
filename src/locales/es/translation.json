@@ -259,6 +259,8 @@
             "accumulatedHelp": "La rentabilidad acumulada suma, en reales, el resultado de las operaciones a lo largo del tiempo.",
             "allocationTitle": "Inversiones por",
             "allocationEmpty": "Sin posiciones para distribuir.",
+            "allocationUnavailable": "Sector, cartera y segmento FII no vienen en la posición de B3.",
+            "allocationCost": "El valor invertido no viene en la posición. B3 manda el valor de cierre.",
             "openPositions": "Posiciones abiertas",
             "openEmpty": "Ninguna posición abierta.",
             "latestEarnings": "Últimos dividendos",
@@ -355,6 +357,22 @@
                 "nov": "Nov",
                 "dec": "Dic"
             }
+        },
+        "b3": {
+            "title": "Cuenta B3",
+            "explain": "La posición, el cierre y los dividendos vienen del área del inversor de B3, con el saldo de ayer. Autorizas con tu CPF en el sitio de B3. La contraseña no entra en FinTree.",
+            "document": "CPF",
+            "authorize": "Autorizar en B3",
+            "sync": "Actualizar desde B3",
+            "reference": "Cierre del {{date}}. Todavía no incluye la sesión de hoy.",
+            "linked": "CPF vinculado: {{document}}",
+            "optInMissing": "El enlace de autorización llega en el paquete de acceso de B3. El CPF quedó guardado para la próxima actualización.",
+            "invalidDocument": "Informa un CPF válido. La contraseña de B3 no entra aquí.",
+            "notConfigured": "El paquete de acceso de B3 todavía no está en el servidor. Sin él, la consulta no sale.",
+            "consentRequired": "B3 todavía no liberó este CPF. Termina la autorización en el área del inversor y actualiza de nuevo.",
+            "authorizeFirst": "Autoriza el CPF antes de actualizar.",
+            "synced": "B3 devolvió {{positions}} posiciones y {{earnings}} dividendos.",
+            "failed": "No fue posible actualizar desde B3."
         }
     },
     "productList": {
