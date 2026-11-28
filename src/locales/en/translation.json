@@ -172,7 +172,7 @@
             "subtitle": "Each market opens its own portfolio.",
             "variableLabel": "B3",
             "variableTitle": "Equities",
-            "variableDescription": "Portfolio, gain and day gain for exchange positions."
+            "variableDescription": "Portfolio, dashboard and dividends for exchange positions."
         }
     },
     "portfolio": {
@@ -248,6 +248,113 @@
             "quantity": "Quantity",
             "average": "Average price",
             "result": "Result"
+        },
+        "dashboard": {
+            "title": "DASHBOARD",
+            "intro": "This view describes the equities book. It does not suggest a buy, a sell, or a rebalance.",
+            "openResult": "Open",
+            "growthTitle": "Portfolio growth",
+            "growthEmpty": "With no positions, the curve stays at zero. CDI and IBOV appear once quotes are connected.",
+            "accumulatedTitle": "Accumulated return",
+            "accumulatedHelp": "Accumulated return adds, in reais, the result of trades over time.",
+            "allocationTitle": "Investments by",
+            "allocationEmpty": "No positions to split.",
+            "openPositions": "Open positions",
+            "openEmpty": "No open positions.",
+            "latestEarnings": "Latest dividends",
+            "modes": {
+                "money": "Cash",
+                "roic": "ROIC",
+                "twrr": "TWRR"
+            },
+            "modeHelp": {
+                "money": "Value used in the calculation: reais. It shows invested value, current value, and accumulated result.",
+                "roic": "Portfolio return on invested capital.",
+                "twrr": "Time-weighted portfolio return."
+            },
+            "growth": {
+                "invested": "Invested value",
+                "current": "Current value",
+                "twrr": "Portfolio growth (TWRR)",
+                "roic": "Portfolio growth (ROIC)",
+                "cdi": "CDI growth",
+                "ibov": "IBOV growth"
+            },
+            "accumulated": {
+                "return": "Return",
+                "trades": "Trades",
+                "futures": "Futures",
+                "earnings": "Dividends",
+                "open": "Open"
+            },
+            "allocation": {
+                "market": "Market",
+                "portfolio": "Portfolio",
+                "sector": "Sector",
+                "broker": "Broker",
+                "fiiSegment": "REIT segment"
+            },
+            "allocationValue": {
+                "current": "Current value",
+                "invested": "Invested value"
+            }
+        },
+        "earnings": {
+            "title": "DIVIDENDS",
+            "gridTitle": "DIVIDEND GRID",
+            "registerTitle": "REGISTER",
+            "intro": "Dividends are what the position paid: dividends, interest on equity, income, bonus shares, and amortization. Yield on cost appears once there is an average price.",
+            "tabs": {
+                "dashboard": "Dashboard",
+                "grid": "Grid",
+                "register": "Register"
+            },
+            "investedNow": "Current amount invested",
+            "total": "Total dividends",
+            "monthlyAverage": "Monthly average",
+            "yield": "Return",
+            "summaryNote": "The total and the average use registered dividends. The date filter does not change this summary. Return stays at zero until there is an invested amount.",
+            "dateNote": "Start and end dates filter the history. They do not change the summary.",
+            "minDate": "Start date",
+            "maxDate": "End date",
+            "monthly": "Monthly",
+            "yearly": "Yearly",
+            "topGenerators": "Top payers",
+            "byAsset": "Dividends by asset",
+            "agenda": "Dividend calendar",
+            "yieldNeedsCost": "Yield and yield on cost need the position's average price. Without a cost, they stay out.",
+            "empty": "No dividends found.",
+            "emptyYear": "No dividends found in {{year}}.",
+            "year": "Year {{year}}",
+            "newTitle": "New dividend",
+            "payday": "Payment (YYYY-MM-DD)",
+            "perShare": "Amount per share",
+            "save": "Save dividend",
+            "saved": "Dividend saved for this session.",
+            "invalid": "Enter the asset, type, payment date, quantity, and amount per share.",
+            "remove": "Delete",
+            "manual": "Manual entry. The B3 import is not active yet.",
+            "types": {
+                "dividend": "Dividend",
+                "jcp": "Interest on equity",
+                "income": "Income",
+                "bonus": "Bonus shares",
+                "amortization": "Amortization"
+            },
+            "months": {
+                "jan": "Jan",
+                "feb": "Feb",
+                "mar": "Mar",
+                "apr": "Apr",
+                "may": "May",
+                "jun": "Jun",
+                "jul": "Jul",
+                "aug": "Aug",
+                "sep": "Sep",
+                "oct": "Oct",
+                "nov": "Nov",
+                "dec": "Dec"
+            }
         }
     },
     "productList": {

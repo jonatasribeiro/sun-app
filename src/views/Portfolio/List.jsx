@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "eitri-i18n";
-import Eitri from "eitri-bifrost";
 import { View, Text, Button, TextInput } from "eitri-luminus";
 import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
+import EquityMenu from "@/components/EquityMenu";
 import {
   EMPTY_FILTER,
   MARKET_IDS,
@@ -13,19 +13,6 @@ import {
   groupPositions,
   summarize,
 } from "@/services/portfolioHome";
-
-const MENU = [
-  "portfolio",
-  "dashboard",
-  "brokerageNotes",
-  "trades",
-  "incomeTax",
-  "initialPosition",
-  "earnings",
-  "events",
-  "analysis",
-  "reports",
-];
 
 export default function PortfolioList() {
   const { t, i18n } = useTranslation();
@@ -84,29 +71,10 @@ export default function PortfolioList() {
       </View>
 
       {panel === "menu" && (
-        <View className="px-4 py-3" style={{ backgroundColor: "#16324F" }}>
-          <Text className="text-xs font-bold tracking-widest uppercase px-3 pt-2" style={{ color: "#F4A523" }}>
-            {t("portfolio.home.area")}
-          </Text>
-          <Button
-            className="btn btn-ghost justify-start w-full text-white"
-            onClick={() => Eitri.navigation.navigate({ path: "/Investments/Detail", replace: true })}
-          >
-            {t("portfolio.home.backToInvestments")}
-          </Button>
-          {MENU.map((item) => (
-            <Button
-              key={item}
-              className="btn btn-ghost justify-start w-full text-white"
-              onClick={() => {
-                setPanel(null);
-                if (item !== "portfolio") setNotice(t("portfolio.home.later"));
-              }}
-            >
-              {t(`portfolio.menu.${item}`)}
-            </Button>
-          ))}
-        </View>
+        <EquityMenu
+          onNavigate={() => setPanel(null)}
+          onLater={(message) => setNotice(message)}
+        />
       )}
 
       <View className="flex-1 px-4" style={{ overflowY: "auto", paddingBottom: "8rem", backgroundColor: "#F4F6F8" }}>

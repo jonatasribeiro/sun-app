@@ -172,7 +172,7 @@
             "subtitle": "Cada mercado abre a própria carteira.",
             "variableLabel": "B3",
             "variableTitle": "Renda variável",
-            "variableDescription": "Portfólio, ganho e ganho do dia das posições em bolsa."
+            "variableDescription": "Portfólio, dashboard e proventos das posições em bolsa."
         }
     },
     "portfolio": {
@@ -248,6 +248,113 @@
             "quantity": "Quantidade",
             "average": "Preço médio",
             "result": "Resultado"
+        },
+        "dashboard": {
+            "title": "DASHBOARD",
+            "intro": "Esta visão descreve a carteira de renda variável. Ela não sugere compra, venda ou rebalanceamento.",
+            "openResult": "Em aberto",
+            "growthTitle": "Valorização da carteira",
+            "growthEmpty": "Sem posições, a curva fica zerada. CDI e IBOV entram quando a cotação estiver ligada.",
+            "accumulatedTitle": "Rentabilidade acumulada",
+            "accumulatedHelp": "A rentabilidade acumulada soma, em reais, o resultado das operações ao longo do tempo.",
+            "allocationTitle": "Investimentos por",
+            "allocationEmpty": "Sem posições para distribuir.",
+            "openPositions": "Posições em aberto",
+            "openEmpty": "Nenhuma posição em aberto.",
+            "latestEarnings": "Últimos proventos",
+            "modes": {
+                "money": "Monetário",
+                "roic": "ROIC",
+                "twrr": "TWRR"
+            },
+            "modeHelp": {
+                "money": "Valor utilizado no cálculo: reais. Mostra valor investido, valor atual e o resultado acumulado.",
+                "roic": "Retorno da carteira sobre o capital investido.",
+                "twrr": "Retorno da carteira ponderado pelo tempo."
+            },
+            "growth": {
+                "invested": "Valor investido",
+                "current": "Valor atual",
+                "twrr": "Valorização da carteira (TWRR)",
+                "roic": "Valorização da carteira (ROIC)",
+                "cdi": "Valorização CDI",
+                "ibov": "Valorização IBOV"
+            },
+            "accumulated": {
+                "return": "Rentabilidade",
+                "trades": "Trades",
+                "futures": "Futuros",
+                "earnings": "Proventos",
+                "open": "Em aberto"
+            },
+            "allocation": {
+                "market": "Mercado",
+                "portfolio": "Portfólio",
+                "sector": "Setor",
+                "broker": "Corretora",
+                "fiiSegment": "FII - Segmento"
+            },
+            "allocationValue": {
+                "current": "Valor atual",
+                "invested": "Valor investido"
+            }
+        },
+        "earnings": {
+            "title": "PROVENTOS",
+            "gridTitle": "GRADE DE PROVENTOS",
+            "registerTitle": "CADASTRO",
+            "intro": "Proventos são o que a posição pagou: dividendos, JCP, rendimentos, bonificação e amortização. O cadastro guarda o lançamento; o rendimento sobre o custo aparece quando houver preço médio.",
+            "tabs": {
+                "dashboard": "Dashboard",
+                "grid": "Grade",
+                "register": "Cadastro"
+            },
+            "investedNow": "Total investido atual",
+            "total": "Total proventos",
+            "monthlyAverage": "Média mensal",
+            "yield": "Retorno",
+            "summaryNote": "O total e a média usam os proventos cadastrados. A data do filtro não altera esse sumário. O retorno fica em zero enquanto não houver valor investido.",
+            "dateNote": "Data inicial e final filtram o histórico. Não alteram o sumário.",
+            "minDate": "Data inicial",
+            "maxDate": "Data final",
+            "monthly": "Mensal",
+            "yearly": "Anual",
+            "topGenerators": "Maiores geradores",
+            "byAsset": "Proventos por ativo",
+            "agenda": "Agenda de proventos",
+            "yieldNeedsCost": "Yield e yield on cost dependem do preço médio da posição. Sem custo, ficam de fora.",
+            "empty": "Nenhum provento encontrado.",
+            "emptyYear": "Nenhum provento encontrado no ano {{year}}.",
+            "year": "Ano {{year}}",
+            "newTitle": "Novo provento",
+            "payday": "Pagamento (AAAA-MM-DD)",
+            "perShare": "Valor por ativo",
+            "save": "Salvar provento",
+            "saved": "Provento lançado nesta sessão.",
+            "invalid": "Informe ativo, tipo, data de pagamento, quantidade e valor por ativo.",
+            "remove": "Excluir",
+            "manual": "Lançamento manual. A importação da B3 ainda não está ativa.",
+            "types": {
+                "dividend": "Dividendos",
+                "jcp": "JCP",
+                "income": "Rendimento",
+                "bonus": "Bonificação",
+                "amortization": "Amortização"
+            },
+            "months": {
+                "jan": "Jan",
+                "feb": "Fev",
+                "mar": "Mar",
+                "apr": "Abr",
+                "may": "Mai",
+                "jun": "Jun",
+                "jul": "Jul",
+                "aug": "Ago",
+                "sep": "Set",
+                "oct": "Out",
+                "nov": "Nov",
+                "dec": "Dez"
+            }
         }
     },
     "productList": {

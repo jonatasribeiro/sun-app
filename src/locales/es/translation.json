@@ -172,7 +172,7 @@
             "subtitle": "Cada mercado abre su propia cartera.",
             "variableLabel": "B3",
             "variableTitle": "Renta variable",
-            "variableDescription": "Portafolio, ganancia y ganancia del día de las posiciones en bolsa."
+            "variableDescription": "Portafolio, panel y dividendos de las posiciones en bolsa."
         }
     },
     "portfolio": {
@@ -248,6 +248,113 @@
             "quantity": "Cantidad",
             "average": "Precio medio",
             "result": "Resultado"
+        },
+        "dashboard": {
+            "title": "PANEL",
+            "intro": "Esta vista describe la cartera de renta variable. No sugiere compra, venta ni rebalanceo.",
+            "openResult": "Abierto",
+            "growthTitle": "Valorización de la cartera",
+            "growthEmpty": "Sin posiciones, la curva queda en cero. CDI e IBOV entran cuando la cotización esté conectada.",
+            "accumulatedTitle": "Rentabilidad acumulada",
+            "accumulatedHelp": "La rentabilidad acumulada suma, en reales, el resultado de las operaciones a lo largo del tiempo.",
+            "allocationTitle": "Inversiones por",
+            "allocationEmpty": "Sin posiciones para distribuir.",
+            "openPositions": "Posiciones abiertas",
+            "openEmpty": "Ninguna posición abierta.",
+            "latestEarnings": "Últimos dividendos",
+            "modes": {
+                "money": "Monetario",
+                "roic": "ROIC",
+                "twrr": "TWRR"
+            },
+            "modeHelp": {
+                "money": "Valor usado en el cálculo: reales. Muestra valor invertido, valor actual y el resultado acumulado.",
+                "roic": "Retorno de la cartera sobre el capital invertido.",
+                "twrr": "Retorno de la cartera ponderado por el tiempo."
+            },
+            "growth": {
+                "invested": "Valor invertido",
+                "current": "Valor actual",
+                "twrr": "Valorización de la cartera (TWRR)",
+                "roic": "Valorización de la cartera (ROIC)",
+                "cdi": "Valorización CDI",
+                "ibov": "Valorización IBOV"
+            },
+            "accumulated": {
+                "return": "Rentabilidad",
+                "trades": "Trades",
+                "futures": "Futuros",
+                "earnings": "Dividendos",
+                "open": "Abierto"
+            },
+            "allocation": {
+                "market": "Mercado",
+                "portfolio": "Portafolio",
+                "sector": "Sector",
+                "broker": "Corredora",
+                "fiiSegment": "Segmento FII"
+            },
+            "allocationValue": {
+                "current": "Valor actual",
+                "invested": "Valor invertido"
+            }
+        },
+        "earnings": {
+            "title": "DIVIDENDOS",
+            "gridTitle": "GRILLA DE DIVIDENDOS",
+            "registerTitle": "REGISTRO",
+            "intro": "Los dividendos son lo que pagó la posición: dividendos, JCP, rendimientos, bonificación y amortización. El rendimiento sobre el costo aparece cuando hay precio medio.",
+            "tabs": {
+                "dashboard": "Panel",
+                "grid": "Grilla",
+                "register": "Registro"
+            },
+            "investedNow": "Total invertido actual",
+            "total": "Total dividendos",
+            "monthlyAverage": "Promedio mensual",
+            "yield": "Retorno",
+            "summaryNote": "El total y el promedio usan los dividendos registrados. La fecha del filtro no cambia ese resumen. El retorno queda en cero mientras no haya valor invertido.",
+            "dateNote": "Las fechas inicial y final filtran el historial. No cambian el resumen.",
+            "minDate": "Fecha inicial",
+            "maxDate": "Fecha final",
+            "monthly": "Mensual",
+            "yearly": "Anual",
+            "topGenerators": "Mayores generadores",
+            "byAsset": "Dividendos por activo",
+            "agenda": "Agenda de dividendos",
+            "yieldNeedsCost": "Yield y yield on cost dependen del precio medio de la posición. Sin costo, quedan fuera.",
+            "empty": "Ningún dividendo encontrado.",
+            "emptyYear": "Ningún dividendo encontrado en el año {{year}}.",
+            "year": "Año {{year}}",
+            "newTitle": "Nuevo dividendo",
+            "payday": "Pago (AAAA-MM-DD)",
+            "perShare": "Valor por activo",
+            "save": "Guardar dividendo",
+            "saved": "Dividendo registrado en esta sesión.",
+            "invalid": "Informa activo, tipo, fecha de pago, cantidad y valor por activo.",
+            "remove": "Eliminar",
+            "manual": "Registro manual. La importación de B3 todavía no está activa.",
+            "types": {
+                "dividend": "Dividendos",
+                "jcp": "JCP",
+                "income": "Rendimiento",
+                "bonus": "Bonificación",
+                "amortization": "Amortización"
+            },
+            "months": {
+                "jan": "Ene",
+                "feb": "Feb",
+                "mar": "Mar",
+                "apr": "Abr",
+                "may": "May",
+                "jun": "Jun",
+                "jul": "Jul",
+                "aug": "Ago",
+                "sep": "Sep",
+                "oct": "Oct",
+                "nov": "Nov",
+                "dec": "Dic"
+            }
         }
     },
     "productList": {
