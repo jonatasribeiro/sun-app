@@ -166,9 +166,20 @@
             "successCta": "See my goals"
         }
     },
+    "investments": {
+        "hub": {
+            "title": "Investments",
+            "subtitle": "Each market opens its own portfolio.",
+            "variableLabel": "B3",
+            "variableTitle": "Equities",
+            "variableDescription": "Portfolio, gain and day gain for exchange positions."
+        }
+    },
     "portfolio": {
         "home": {
             "title": "PORTFOLIO",
+            "area": "Equities",
+            "backToInvestments": "Back to investments",
             "invested": "Total invested",
             "current": "Current value",
             "gain": "Gain",

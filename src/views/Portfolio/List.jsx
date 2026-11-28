@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "eitri-i18n";
+import Eitri from "eitri-bifrost";
 import { View, Text, Button, TextInput } from "eitri-luminus";
 import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
 import {
@@ -84,6 +85,15 @@ export default function PortfolioList() {
 
       {panel === "menu" && (
         <View className="px-4 py-3" style={{ backgroundColor: "#16324F" }}>
+          <Text className="text-xs font-bold tracking-widest uppercase px-3 pt-2" style={{ color: "#F4A523" }}>
+            {t("portfolio.home.area")}
+          </Text>
+          <Button
+            className="btn btn-ghost justify-start w-full text-white"
+            onClick={() => Eitri.navigation.navigate({ path: "/Investments/Detail", replace: true })}
+          >
+            {t("portfolio.home.backToInvestments")}
+          </Button>
           {MENU.map((item) => (
             <Button
               key={item}

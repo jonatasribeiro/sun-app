@@ -166,9 +166,20 @@
             "successCta": "Ver meus objetivos"
         }
     },
+    "investments": {
+        "hub": {
+            "title": "Investimentos",
+            "subtitle": "Cada mercado abre a própria carteira.",
+            "variableLabel": "B3",
+            "variableTitle": "Renda variável",
+            "variableDescription": "Portfólio, ganho e ganho do dia das posições em bolsa."
+        }
+    },
     "portfolio": {
         "home": {
             "title": "PORTFÓLIO",
+            "area": "Renda variável",
+            "backToInvestments": "Voltar para investimentos",
             "invested": "Total investido",
             "current": "Valor atual",
             "gain": "Ganho",

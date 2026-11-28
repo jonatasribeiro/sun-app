@@ -27,7 +27,7 @@ export default function TabBarComponent(props) {
                 <Text className="text-[11px] font-semibold text-primary">{t("home.nav.home")}</Text>
             </View>
         </Button>
-        <Button className="btn btn-ghost px-3 py-1" onClick={() => Eitri.navigation.navigate({ path: "/Portfolio/List", replace: true })}>
+        <Button className="btn btn-ghost px-3 py-1" onClick={() => Eitri.navigation.navigate({ path: "/Investments/Detail", replace: true })}>
             <View className="flex flex-col items-center gap-1">
                 <Text className="text-xl">🏦</Text>
                 <Text className="text-[11px] font-semibold">{t("home.nav.investments")}</Text>

@@ -166,9 +166,20 @@
             "successCta": "Ver mis objetivos"
         }
     },
+    "investments": {
+        "hub": {
+            "title": "Inversiones",
+            "subtitle": "Cada mercado abre su propia cartera.",
+            "variableLabel": "B3",
+            "variableTitle": "Renta variable",
+            "variableDescription": "Portafolio, ganancia y ganancia del día de las posiciones en bolsa."
+        }
+    },
     "portfolio": {
         "home": {
             "title": "PORTAFOLIO",
+            "area": "Renta variable",
+            "backToInvestments": "Volver a inversiones",
             "invested": "Total invertido",
             "current": "Valor actual",
             "gain": "Ganancia",
