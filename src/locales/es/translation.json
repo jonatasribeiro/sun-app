@@ -229,10 +229,55 @@
     "investments": {
         "hub": {
             "title": "Inversiones",
-            "subtitle": "Cada mercado abre su propia cartera.",
-            "variableLabel": "B3",
+            "subtitle": "Líquido es lo que tiene salida en el mercado. Ilíquido es el capital que queda comprometido.",
             "variableTitle": "Renta variable",
-            "variableDescription": "Portafolio, panel y dividendos de las posiciones en bolsa."
+            "variableNote": "Bolsa y fondo inmobiliario, en Brasil y en el exterior. Cada libro abre su propia cartera.",
+            "listedTitle": "Renta fija en bolsa",
+            "listedNote": "Se negocia cada día, y no es una acción ni un fondo inmobiliario."
+        },
+        "liquidity": {
+            "liquid": "Líquidos",
+            "liquidNote": "Se puede vender o rescatar en el plazo habitual del activo.",
+            "illiquid": "Ilíquidos",
+            "illiquidNote": "No hay comprador todos los días. El dinero no vuelve en la sesión siguiente."
+        },
+        "books": {
+            "local_equity": {
+                "eyebrow": "Brasil",
+                "title": "Bolsa",
+                "description": "Acciones, ETF de acciones, opciones y término negociados en B3.",
+                "empty": "Ninguna acción, ETF, opción o término en este libro."
+            },
+            "local_real_estate": {
+                "eyebrow": "Brasil",
+                "title": "Fondos inmobiliarios",
+                "description": "FII negociado en B3. La posición queda aparte de la acción y del REIT del exterior.",
+                "empty": "Ningún fondo inmobiliario local en este libro."
+            },
+            "global_equity": {
+                "eyebrow": "Exterior",
+                "title": "Bolsa",
+                "description": "Un BDR es una empresa de fuera negociada en B3. Una acción o ETF en un bróker del exterior entra aquí cuando exista esa custodia.",
+                "empty": "Ningún BDR ni acción del exterior en este libro."
+            },
+            "global_real_estate": {
+                "eyebrow": "Exterior",
+                "title": "Fondos inmobiliarios",
+                "description": "REIT y fondo inmobiliario mantenido fuera de Brasil. El extracto de acciones de B3 no trae esa custodia.",
+                "empty": "Ningún fondo inmobiliario del exterior en este libro."
+            },
+            "listed_fixed_income": {
+                "eyebrow": "Brasil",
+                "title": "ETF de renta fija",
+                "description": "Un ETF de renta fija se negocia en bolsa. No entra en la cartera de acciones ni en la de fondos inmobiliarios.",
+                "empty": "Ningún ETF de renta fija en este libro."
+            },
+            "illiquid_funds": {
+                "eyebrow": "Sin mercado diario",
+                "title": "Fondos cerrados",
+                "description": "FIP, FIDC, fondo de infraestructura, FIAgro y fondo sin rescate diario. Quedan fuera de la bolsa.",
+                "empty": "Ningún fondo cerrado en este libro."
+            }
         }
     },
     "portfolio": {
@@ -290,6 +335,7 @@
             "opcoes": "Opciones",
             "etf": "ETF",
             "etf_rf": "ETF RF",
+            "reit": "REIT",
             "fii": "FII",
             "bdr": "BDR",
             "termo": "TERMO",
@@ -311,7 +357,7 @@
         },
         "dashboard": {
             "title": "PANEL",
-            "intro": "Esta vista describe la cartera de renta variable. No sugiere compra, venta ni rebalanceo.",
+            "intro": "Esta vista describe este libro. No sugiere compra, venta ni rebalanceo.",
             "openResult": "Abierto",
             "growthTitle": "Valorización de la cartera",
             "growthEmpty": "Sin posiciones, la curva queda en cero. CDI e IBOV entran cuando la cotización esté conectada.",

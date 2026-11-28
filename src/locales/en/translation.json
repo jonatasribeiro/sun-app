@@ -229,10 +229,55 @@
     "investments": {
         "hub": {
             "title": "Investments",
-            "subtitle": "Each market opens its own portfolio.",
-            "variableLabel": "B3",
+            "subtitle": "Liquid is what can leave through the market. Illiquid is capital that stays committed.",
             "variableTitle": "Equities",
-            "variableDescription": "Portfolio, dashboard and dividends for exchange positions."
+            "variableNote": "Stocks and real estate funds, in Brazil and abroad. Each book opens its own portfolio.",
+            "listedTitle": "Listed fixed income",
+            "listedNote": "It trades every session, and it is not a stock or a real estate fund."
+        },
+        "liquidity": {
+            "liquid": "Liquid",
+            "liquidNote": "You can sell or redeem it in the asset's ordinary settlement time.",
+            "illiquid": "Illiquid",
+            "illiquidNote": "There is no buyer every day. The money does not come back on the next session."
+        },
+        "books": {
+            "local_equity": {
+                "eyebrow": "Brazil",
+                "title": "Stock market",
+                "description": "Stocks, equity ETFs, options and forward contracts listed on B3.",
+                "empty": "No stock, ETF, option or forward contract in this book."
+            },
+            "local_real_estate": {
+                "eyebrow": "Brazil",
+                "title": "Real estate funds",
+                "description": "A FII listed on B3. The position stays apart from stocks and from a foreign REIT.",
+                "empty": "No local real estate fund in this book."
+            },
+            "global_equity": {
+                "eyebrow": "Abroad",
+                "title": "Stock market",
+                "description": "A BDR is a foreign company listed on B3. A stock or ETF held at a foreign broker joins this book when that custody exists.",
+                "empty": "No BDR or foreign stock in this book."
+            },
+            "global_real_estate": {
+                "eyebrow": "Abroad",
+                "title": "Real estate funds",
+                "description": "A REIT or real estate fund held outside Brazil. The B3 equity statement does not include that custody.",
+                "empty": "No foreign real estate fund in this book."
+            },
+            "listed_fixed_income": {
+                "eyebrow": "Brazil",
+                "title": "Fixed-income ETF",
+                "description": "A fixed-income ETF trades on the exchange. It does not join the stock book or the real estate fund book.",
+                "empty": "No fixed-income ETF in this book."
+            },
+            "illiquid_funds": {
+                "eyebrow": "No daily market",
+                "title": "Closed-end funds",
+                "description": "FIP, FIDC, infrastructure funds, FIAgro and any fund without a daily redemption. They stay out of the stock book.",
+                "empty": "No closed-end fund in this book."
+            }
         }
     },
     "portfolio": {
@@ -290,6 +335,7 @@
             "opcoes": "Options",
             "etf": "ETF",
             "etf_rf": "Fixed income ETF",
+            "reit": "REIT",
             "fii": "REIT",
             "bdr": "BDR",
             "termo": "Forward",
@@ -311,7 +357,7 @@
         },
         "dashboard": {
             "title": "DASHBOARD",
-            "intro": "This view describes the equities book. It does not suggest a buy, a sell, or a rebalance.",
+            "intro": "This view describes this book. It does not suggest a purchase, a sale or a rebalance.",
             "openResult": "Open",
             "growthTitle": "Portfolio growth",
             "growthEmpty": "With no positions, the curve stays at zero. CDI and IBOV appear once quotes are connected.",

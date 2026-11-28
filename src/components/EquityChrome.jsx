@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { useTranslation } from "eitri-i18n";
 import { View, Text, Button } from "eitri-luminus";
 import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
 import EquityMenu from "@/components/EquityMenu";
+import { useCurrentBook } from "@/services/useEquityBook";
 
 export default function EquityChrome({ title, actions, children }) {
+  const { t } = useTranslation();
+  const book = useCurrentBook();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -31,6 +35,9 @@ export default function EquityChrome({ title, actions, children }) {
         {notice && (
           <Text render="p" className="text-sm mt-4" style={{ color: "#414942" }}>{notice}</Text>
         )}
+        <Text className="text-xs font-bold tracking-widest uppercase mt-4" style={{ color: "#717970" }}>
+          {t(`investments.books.${book.id}.title`)} · {t(`investments.liquidity.${book.liquidity}`)}
+        </Text>
         {children}
       </View>
     </DefaultWrapperForDev>

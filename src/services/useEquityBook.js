@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import EquityService from "@/services/EquityService";
 import { earningFromB3, positionFromB3 } from "@/services/b3Book";
-import { mergeServerEarnings } from "@/services/earningsBook";
+import { mergeServerEarnings, listEarnings, subscribeEarnings } from "@/services/earningsBook";
+import { currentBook, earningsForBook, positionsInBook, subscribeBook } from "@/services/investmentBooks";
 
 export function useServerEarnings() {
   useEffect(() => {
@@ -17,4 +18,24 @@ export function useServerPositions(setPositions) {
       .then((rows) => setPositions((rows || []).map(positionFromB3)))
       .catch(() => {});
   }, [setPositions]);
+}
+
+export function useCurrentBook() {
+  const [book, setBook] = useState(currentBook);
+  useEffect(() => subscribeBook(setBook), []);
+  return book;
+}
+
+export function useBookSlice() {
+  const book = useCurrentBook();
+  const [positions, setPositions] = useState([]);
+  const [earnings, setEarnings] = useState(listEarnings);
+  useServerPositions(setPositions);
+  useServerEarnings();
+  useEffect(() => subscribeEarnings(setEarnings), []);
+  return {
+    book,
+    positions: positionsInBook(positions, book.id),
+    earnings: earningsForBook(earnings, positions, book.id),
+  };
 }

@@ -1,7 +1,11 @@
+import { bookForMarket } from "./investmentBooks";
+
 export function positionFromB3(row) {
+  const marketId = row.marketId || "acoes";
   return {
     ticker: row.ticker,
-    marketId: row.marketId || "acoes",
+    marketId,
+    bookId: row.bookId || bookForMarket(marketId).id,
     groupId: "",
     broker: row.broker || "",
     quantity: Number(row.quantity) || 0,

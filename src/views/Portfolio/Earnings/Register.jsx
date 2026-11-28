@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
-import { useServerEarnings } from "@/services/useEquityBook";
+import { useState } from "react";
+import { useBookSlice } from "@/services/useEquityBook";
+import { currentBook } from "@/services/investmentBooks";
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button, TextInput } from "eitri-luminus";
 import EarningsTabs from "@/components/EarningsTabs";
 import EquityChrome from "@/components/EquityChrome";
 import { EARNING_TYPES, earningAmount } from "@/services/equityArea";
-import { addEarning, listEarnings, removeEarning, subscribeEarnings } from "@/services/earningsBook";
+import { addEarning, removeEarning } from "@/services/earningsBook";
 import { money } from "@/views/Portfolio/format";
 
 const EMPTY_FORM = {
@@ -22,10 +23,7 @@ export default function EarningsRegister() {
   const language = i18n.language ?? "pt-BR";
   const [form, setForm] = useState(EMPTY_FORM);
   const [notice, setNotice] = useState("");
-  const [earnings, setEarnings] = useState(listEarnings);
-
-  useServerEarnings();
-  useEffect(() => subscribeEarnings(setEarnings), []);
+  const earnings = useBookSlice().earnings;
 
   function update(field, value) {
     setNotice("");
@@ -33,7 +31,7 @@ export default function EarningsRegister() {
   }
 
   function save() {
-    const saved = addEarning(form);
+    const saved = addEarning({ ...form, bookId: currentBook().id });
     if (!saved) {
       setNotice(t("portfolio.earnings.invalid"));
       return;

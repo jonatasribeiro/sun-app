@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
-import { useServerEarnings } from "@/services/useEquityBook";
+import { useMemo, useState } from "react";
+import { useBookSlice } from "@/services/useEquityBook";
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button } from "eitri-luminus";
 import EarningsTabs from "@/components/EarningsTabs";
 import EquityChrome from "@/components/EquityChrome";
 import { EARNING_TYPES, earningsGrid, filterEarnings } from "@/services/equityArea";
-import { listEarnings, subscribeEarnings } from "@/services/earningsBook";
 import { MONTH_KEYS, money } from "@/views/Portfolio/format";
 
 export default function EarningsGrid() {
@@ -13,10 +12,7 @@ export default function EarningsGrid() {
   const language = i18n.language ?? "pt-BR";
   const [year, setYear] = useState(2026);
   const [type, setType] = useState("");
-  const [earnings, setEarnings] = useState(listEarnings);
-
-  useServerEarnings();
-  useEffect(() => subscribeEarnings(setEarnings), []);
+  const earnings = useBookSlice().earnings;
 
   const grid = useMemo(
     () => earningsGrid(filterEarnings(earnings, { type, year }), year),
