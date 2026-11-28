@@ -226,6 +226,215 @@
             "CRIPTO": "Crypto"
         }
     },
+    "investments": {
+        "hub": {
+            "title": "Investments",
+            "subtitle": "Each market opens its own portfolio.",
+            "variableLabel": "B3",
+            "variableTitle": "Equities",
+            "variableDescription": "Portfolio, dashboard and dividends for exchange positions."
+        }
+    },
+    "portfolio": {
+        "home": {
+            "title": "PORTFOLIO",
+            "area": "Equities",
+            "backToInvestments": "Back to investments",
+            "invested": "Total invested",
+            "current": "Current value",
+            "gain": "Gain",
+            "dayGain": "Day gain",
+            "delayed": "• delayed",
+            "filter": "Filter",
+            "addPortfolio": "+ Portfolio",
+            "addPortfolioLong": "Add portfolio",
+            "newPortfolio": "New portfolio",
+            "portfolioName": "Portfolio name",
+            "savePortfolio": "Save",
+            "empty": "Add the stocks in your portfolio, or the ones you want to follow.",
+            "emptyGroup": "No positions in this portfolio.",
+            "defaultGroup": "Portfolio",
+            "noFilterResults": "No results for the selected filter.",
+            "importNote": "Import statement",
+            "importLater": "Brokerage statement import comes in the next step.",
+            "exportEmpty": "There are no positions to export.",
+            "later": "This area comes in the next step.",
+            "help": "Gain is the result against your average price. Day gain is what today's session moved. Nothing here is an order: the portfolio only shows the position.",
+            "noNotifications": "No notifications",
+            "b3": "Linking your B3 account is what brings positions and dividends into this list. That connection is not active yet.",
+            "marketSummary": "Session summary: day gain {{value}}.",
+            "historicalNote": "A position on a past date depends on brokerage statements. This list shows the current position.",
+            "market": "Market",
+            "asset": "Asset",
+            "portfolioField": "Portfolio",
+            "broker": "Broker",
+            "positionOn": "Position on",
+            "onlyOpen": "Open positions only",
+            "clearFilters": "Clear filters"
+        },
+        "menu": {
+            "portfolio": "Portfolio",
+            "dashboard": "Dashboard",
+            "brokerageNotes": "Brokerage statements",
+            "trades": "Trades",
+            "incomeTax": "Income tax",
+            "initialPosition": "Initial position / IPO",
+            "earnings": "Dividends",
+            "events": "Corporate events",
+            "analysis": "Analysis",
+            "reports": "Reports"
+        },
+        "markets": {
+            "all": "All",
+            "acoes": "Stocks",
+            "opcoes": "Options",
+            "etf": "ETF",
+            "etf_rf": "Fixed income ETF",
+            "fii": "REIT",
+            "bdr": "BDR",
+            "termo": "Forward",
+            "fip": "FIP",
+            "fip_ie": "FIP-IE",
+            "fidc": "FIDC",
+            "fiset": "FISET",
+            "fi_infra": "FI-Infra",
+            "fiagro": "FIAgro",
+            "fia": "FIA",
+            "fim": "FIM"
+        },
+        "columns": {
+            "price": "Price",
+            "change": "Change",
+            "quantity": "Quantity",
+            "average": "Average price",
+            "result": "Result"
+        },
+        "dashboard": {
+            "title": "DASHBOARD",
+            "intro": "This view describes the equities book. It does not suggest a buy, a sell, or a rebalance.",
+            "openResult": "Open",
+            "growthTitle": "Portfolio growth",
+            "growthEmpty": "With no positions, the curve stays at zero. CDI and IBOV appear once quotes are connected.",
+            "accumulatedTitle": "Accumulated return",
+            "accumulatedHelp": "Accumulated return adds, in reais, the result of trades over time.",
+            "allocationTitle": "Investments by",
+            "allocationEmpty": "No positions to split.",
+            "allocationUnavailable": "Sector, portfolio and REIT segment are not in the B3 position file.",
+            "allocationCost": "Invested value is not in the position file. B3 sends the closing value.",
+            "openPositions": "Open positions",
+            "openEmpty": "No open positions.",
+            "latestEarnings": "Latest dividends",
+            "modes": {
+                "money": "Cash",
+                "roic": "ROIC",
+                "twrr": "TWRR"
+            },
+            "modeHelp": {
+                "money": "Value used in the calculation: reais. It shows invested value, current value, and accumulated result.",
+                "roic": "Portfolio return on invested capital.",
+                "twrr": "Time-weighted portfolio return."
+            },
+            "growth": {
+                "invested": "Invested value",
+                "current": "Current value",
+                "twrr": "Portfolio growth (TWRR)",
+                "roic": "Portfolio growth (ROIC)",
+                "cdi": "CDI growth",
+                "ibov": "IBOV growth"
+            },
+            "accumulated": {
+                "return": "Return",
+                "trades": "Trades",
+                "futures": "Futures",
+                "earnings": "Dividends",
+                "open": "Open"
+            },
+            "allocation": {
+                "market": "Market",
+                "portfolio": "Portfolio",
+                "sector": "Sector",
+                "broker": "Broker",
+                "fiiSegment": "REIT segment"
+            },
+            "allocationValue": {
+                "current": "Current value",
+                "invested": "Invested value"
+            }
+        },
+        "earnings": {
+            "title": "DIVIDENDS",
+            "gridTitle": "DIVIDEND GRID",
+            "registerTitle": "REGISTER",
+            "intro": "Dividends are what the position paid: dividends, interest on equity, income, bonus shares, and amortization. Yield on cost appears once there is an average price.",
+            "tabs": {
+                "dashboard": "Dashboard",
+                "grid": "Grid",
+                "register": "Register"
+            },
+            "investedNow": "Current amount invested",
+            "total": "Total dividends",
+            "monthlyAverage": "Monthly average",
+            "yield": "Return",
+            "summaryNote": "The total and the average use registered dividends. The date filter does not change this summary. Return stays at zero until there is an invested amount.",
+            "dateNote": "Start and end dates filter the history. They do not change the summary.",
+            "minDate": "Start date",
+            "maxDate": "End date",
+            "monthly": "Monthly",
+            "yearly": "Yearly",
+            "topGenerators": "Top payers",
+            "byAsset": "Dividends by asset",
+            "agenda": "Dividend calendar",
+            "yieldNeedsCost": "Yield and yield on cost need the position's average price. Without a cost, they stay out.",
+            "empty": "No dividends found.",
+            "emptyYear": "No dividends found in {{year}}.",
+            "year": "Year {{year}}",
+            "newTitle": "New dividend",
+            "payday": "Payment (YYYY-MM-DD)",
+            "perShare": "Amount per share",
+            "save": "Save dividend",
+            "saved": "Dividend saved for this session.",
+            "invalid": "Enter the asset, type, payment date, quantity, and amount per share.",
+            "remove": "Delete",
+            "manual": "Manual entry. The B3 import is not active yet.",
+            "types": {
+                "dividend": "Dividend",
+                "jcp": "Interest on equity",
+                "income": "Income",
+                "bonus": "Bonus shares",
+                "amortization": "Amortization"
+            },
+            "months": {
+                "jan": "Jan",
+                "feb": "Feb",
+                "mar": "Mar",
+                "apr": "Apr",
+                "may": "May",
+                "jun": "Jun",
+                "jul": "Jul",
+                "aug": "Aug",
+                "sep": "Sep",
+                "oct": "Oct",
+                "nov": "Nov",
+                "dec": "Dec"
+            }
+        },
+        "b3": {
+            "title": "B3 account",
+            "explain": "Positions, the closing price and dividends come from the B3 investor area, with yesterday's balance. You authorize it with your CPF on B3's site. The password never comes into FinTree.",
+            "document": "CPF",
+            "authorize": "Authorize on B3",
+            "sync": "Refresh from B3",
+            "reference": "Close of {{date}}. Today's session is not included yet.",
+            "linked": "Linked CPF: {{document}}",
+            "optInMissing": "The authorization link comes in the B3 access package. The CPF is saved for the next refresh.",
+            "invalidDocument": "Enter a valid CPF. The B3 password does not come here.",
+            "notConfigured": "The B3 access package is not on the server yet. Without it, the query does not run.",
+            "consentRequired": "B3 has not released this CPF yet. Finish authorization in the investor area and refresh again.",
+            "authorizeFirst": "Authorize the CPF before refreshing.",
+            "synced": "B3 returned {{positions}} positions and {{earnings}} dividends.",
+            "failed": "Could not refresh from B3."
+        }
+    },
     "productList": {
         "pageTitle": "Product List",
         "errorLogMessage": "Error fetching data"

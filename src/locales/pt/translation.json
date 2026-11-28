@@ -226,6 +226,215 @@
             "CRIPTO": "Cripto"
         }
     },
+    "investments": {
+        "hub": {
+            "title": "Investimentos",
+            "subtitle": "Cada mercado abre a própria carteira.",
+            "variableLabel": "B3",
+            "variableTitle": "Renda variável",
+            "variableDescription": "Portfólio, dashboard e proventos das posições em bolsa."
+        }
+    },
+    "portfolio": {
+        "home": {
+            "title": "PORTFÓLIO",
+            "area": "Renda variável",
+            "backToInvestments": "Voltar para investimentos",
+            "invested": "Total investido",
+            "current": "Valor atual",
+            "gain": "Ganho",
+            "dayGain": "Ganho dia",
+            "delayed": "• com atraso",
+            "filter": "Filtrar",
+            "addPortfolio": "+ Carteira",
+            "addPortfolioLong": "Adicionar carteira",
+            "newPortfolio": "Nova carteira",
+            "portfolioName": "Nome da carteira",
+            "savePortfolio": "Salvar",
+            "empty": "Aqui você adiciona as ações da sua carteira ou as ações que você quer acompanhar.",
+            "emptyGroup": "Nenhuma posição nesta carteira.",
+            "defaultGroup": "Carteira",
+            "noFilterResults": "Nenhum resultado encontrado com o filtro selecionado.",
+            "importNote": "Importar nota",
+            "importLater": "A importação da nota de corretagem entra na próxima etapa.",
+            "exportEmpty": "Não há posições para exportar.",
+            "later": "Esta área entra na próxima etapa.",
+            "help": "Ganho é o resultado desde o preço médio. Ganho dia é o que o pregão moveu hoje. Nada aqui é uma ordem: a carteira só mostra a posição.",
+            "noNotifications": "Sem notificações",
+            "b3": "Vincular a conta B3 é o que traz as posições e os proventos para esta lista. A conexão ainda não está ativa.",
+            "marketSummary": "Resumo do pregão: ganho do dia {{value}}.",
+            "historicalNote": "A posição numa data passada depende das notas de corretagem. Hoje a lista mostra a posição atual.",
+            "market": "Mercado",
+            "asset": "Ativo",
+            "portfolioField": "Carteira",
+            "broker": "Corretora",
+            "positionOn": "Posição em",
+            "onlyOpen": "Somente posições em aberto",
+            "clearFilters": "Limpar filtros"
+        },
+        "menu": {
+            "portfolio": "Portfólio",
+            "dashboard": "Dashboard",
+            "brokerageNotes": "Notas de corretagem",
+            "trades": "Operações",
+            "incomeTax": "Calculadora de IR",
+            "initialPosition": "Posição inicial / IPO",
+            "earnings": "Proventos",
+            "events": "Eventos",
+            "analysis": "Análises",
+            "reports": "Relatórios"
+        },
+        "markets": {
+            "all": "Todos",
+            "acoes": "Ações",
+            "opcoes": "Opções",
+            "etf": "ETF",
+            "etf_rf": "ETF RF",
+            "fii": "FII",
+            "bdr": "BDR",
+            "termo": "TERMO",
+            "fip": "FIP",
+            "fip_ie": "FIP-IE",
+            "fidc": "FIDC",
+            "fiset": "FISET",
+            "fi_infra": "FI-Infra",
+            "fiagro": "FIAgro",
+            "fia": "FIA",
+            "fim": "FIM"
+        },
+        "columns": {
+            "price": "Preço",
+            "change": "Variação",
+            "quantity": "Quantidade",
+            "average": "Preço médio",
+            "result": "Resultado"
+        },
+        "dashboard": {
+            "title": "DASHBOARD",
+            "intro": "Esta visão descreve a carteira de renda variável. Ela não sugere compra, venda ou rebalanceamento.",
+            "openResult": "Em aberto",
+            "growthTitle": "Valorização da carteira",
+            "growthEmpty": "Sem posições, a curva fica zerada. CDI e IBOV entram quando a cotação estiver ligada.",
+            "accumulatedTitle": "Rentabilidade acumulada",
+            "accumulatedHelp": "A rentabilidade acumulada soma, em reais, o resultado das operações ao longo do tempo.",
+            "allocationTitle": "Investimentos por",
+            "allocationEmpty": "Sem posições para distribuir.",
+            "allocationUnavailable": "Setor, carteira e segmento de FII não vêm na posição da B3.",
+            "allocationCost": "O valor investido não vem na posição. A B3 manda o valor de fechamento.",
+            "openPositions": "Posições em aberto",
+            "openEmpty": "Nenhuma posição em aberto.",
+            "latestEarnings": "Últimos proventos",
+            "modes": {
+                "money": "Monetário",
+                "roic": "ROIC",
+                "twrr": "TWRR"
+            },
+            "modeHelp": {
+                "money": "Valor utilizado no cálculo: reais. Mostra valor investido, valor atual e o resultado acumulado.",
+                "roic": "Retorno da carteira sobre o capital investido.",
+                "twrr": "Retorno da carteira ponderado pelo tempo."
+            },
+            "growth": {
+                "invested": "Valor investido",
+                "current": "Valor atual",
+                "twrr": "Valorização da carteira (TWRR)",
+                "roic": "Valorização da carteira (ROIC)",
+                "cdi": "Valorização CDI",
+                "ibov": "Valorização IBOV"
+            },
+            "accumulated": {
+                "return": "Rentabilidade",
+                "trades": "Trades",
+                "futures": "Futuros",
+                "earnings": "Proventos",
+                "open": "Em aberto"
+            },
+            "allocation": {
+                "market": "Mercado",
+                "portfolio": "Portfólio",
+                "sector": "Setor",
+                "broker": "Corretora",
+                "fiiSegment": "FII - Segmento"
+            },
+            "allocationValue": {
+                "current": "Valor atual",
+                "invested": "Valor investido"
+            }
+        },
+        "earnings": {
+            "title": "PROVENTOS",
+            "gridTitle": "GRADE DE PROVENTOS",
+            "registerTitle": "CADASTRO",
+            "intro": "Proventos são o que a posição pagou: dividendos, JCP, rendimentos, bonificação e amortização. O cadastro guarda o lançamento; o rendimento sobre o custo aparece quando houver preço médio.",
+            "tabs": {
+                "dashboard": "Dashboard",
+                "grid": "Grade",
+                "register": "Cadastro"
+            },
+            "investedNow": "Total investido atual",
+            "total": "Total proventos",
+            "monthlyAverage": "Média mensal",
+            "yield": "Retorno",
+            "summaryNote": "O total e a média usam os proventos cadastrados. A data do filtro não altera esse sumário. O retorno fica em zero enquanto não houver valor investido.",
+            "dateNote": "Data inicial e final filtram o histórico. Não alteram o sumário.",
+            "minDate": "Data inicial",
+            "maxDate": "Data final",
+            "monthly": "Mensal",
+            "yearly": "Anual",
+            "topGenerators": "Maiores geradores",
+            "byAsset": "Proventos por ativo",
+            "agenda": "Agenda de proventos",
+            "yieldNeedsCost": "Yield e yield on cost dependem do preço médio da posição. Sem custo, ficam de fora.",
+            "empty": "Nenhum provento encontrado.",
+            "emptyYear": "Nenhum provento encontrado no ano {{year}}.",
+            "year": "Ano {{year}}",
+            "newTitle": "Novo provento",
+            "payday": "Pagamento (AAAA-MM-DD)",
+            "perShare": "Valor por ativo",
+            "save": "Salvar provento",
+            "saved": "Provento lançado nesta sessão.",
+            "invalid": "Informe ativo, tipo, data de pagamento, quantidade e valor por ativo.",
+            "remove": "Excluir",
+            "manual": "Lançamento manual. A importação da B3 ainda não está ativa.",
+            "types": {
+                "dividend": "Dividendos",
+                "jcp": "JCP",
+                "income": "Rendimento",
+                "bonus": "Bonificação",
+                "amortization": "Amortização"
+            },
+            "months": {
+                "jan": "Jan",
+                "feb": "Fev",
+                "mar": "Mar",
+                "apr": "Abr",
+                "may": "Mai",
+                "jun": "Jun",
+                "jul": "Jul",
+                "aug": "Ago",
+                "sep": "Set",
+                "oct": "Out",
+                "nov": "Nov",
+                "dec": "Dez"
+            }
+        },
+        "b3": {
+            "title": "Conta B3",
+            "explain": "A posição, o fechamento e os proventos vêm da Área do Investidor da B3, com o saldo de ontem. Você autoriza com o seu CPF no site da B3. A senha não entra no FinTree.",
+            "document": "CPF",
+            "authorize": "Autorizar na B3",
+            "sync": "Atualizar da B3",
+            "reference": "Fechamento de {{date}}. Ainda não inclui o pregão de hoje.",
+            "linked": "CPF vinculado: {{document}}",
+            "optInMissing": "O link de autorização chega no pacote de acesso da B3. O CPF ficou guardado para a próxima atualização.",
+            "invalidDocument": "Informe um CPF válido. A senha da B3 não entra aqui.",
+            "notConfigured": "O pacote de acesso da B3 ainda não está no servidor. Sem ele, a consulta não sai.",
+            "consentRequired": "A B3 ainda não liberou este CPF. Conclua a autorização na Área do Investidor e atualize de novo.",
+            "authorizeFirst": "Autorize o CPF antes de atualizar.",
+            "synced": "A B3 devolveu {{positions}} posições e {{earnings}} proventos.",
+            "failed": "Não foi possível atualizar a B3."
+        }
+    },
     "productList": {
         "pageTitle": "Lista de Produtos",
         "errorLogMessage": "Erro ao consumir dados"

@@ -226,6 +226,215 @@
             "CRIPTO": "Cripto"
         }
     },
+    "investments": {
+        "hub": {
+            "title": "Inversiones",
+            "subtitle": "Cada mercado abre su propia cartera.",
+            "variableLabel": "B3",
+            "variableTitle": "Renta variable",
+            "variableDescription": "Portafolio, panel y dividendos de las posiciones en bolsa."
+        }
+    },
+    "portfolio": {
+        "home": {
+            "title": "PORTAFOLIO",
+            "area": "Renta variable",
+            "backToInvestments": "Volver a inversiones",
+            "invested": "Total invertido",
+            "current": "Valor actual",
+            "gain": "Ganancia",
+            "dayGain": "Ganancia del día",
+            "delayed": "• con atraso",
+            "filter": "Filtrar",
+            "addPortfolio": "+ Cartera",
+            "addPortfolioLong": "Agregar cartera",
+            "newPortfolio": "Nueva cartera",
+            "portfolioName": "Nombre de la cartera",
+            "savePortfolio": "Guardar",
+            "empty": "Aquí agregas las acciones de tu cartera o las que quieres seguir.",
+            "emptyGroup": "Ninguna posición en esta cartera.",
+            "defaultGroup": "Cartera",
+            "noFilterResults": "Ningún resultado con el filtro seleccionado.",
+            "importNote": "Importar nota",
+            "importLater": "La importación de la nota de corretaje entra en la siguiente etapa.",
+            "exportEmpty": "No hay posiciones para exportar.",
+            "later": "Esta área entra en la siguiente etapa.",
+            "help": "La ganancia es el resultado contra el precio medio. La ganancia del día es lo que movió la sesión. Nada aquí es una orden: la cartera solo muestra la posición.",
+            "noNotifications": "Sin notificaciones",
+            "b3": "Vincular la cuenta B3 es lo que trae posiciones y dividendos a esta lista. La conexión todavía no está activa.",
+            "marketSummary": "Resumen de la sesión: ganancia del día {{value}}.",
+            "historicalNote": "La posición en una fecha pasada depende de las notas de corretaje. Esta lista muestra la posición actual.",
+            "market": "Mercado",
+            "asset": "Activo",
+            "portfolioField": "Cartera",
+            "broker": "Corredora",
+            "positionOn": "Posición en",
+            "onlyOpen": "Solo posiciones abiertas",
+            "clearFilters": "Limpiar filtros"
+        },
+        "menu": {
+            "portfolio": "Portafolio",
+            "dashboard": "Panel",
+            "brokerageNotes": "Notas de corretaje",
+            "trades": "Operaciones",
+            "incomeTax": "Calculadora de IR",
+            "initialPosition": "Posición inicial / IPO",
+            "earnings": "Dividendos",
+            "events": "Eventos",
+            "analysis": "Análisis",
+            "reports": "Informes"
+        },
+        "markets": {
+            "all": "Todos",
+            "acoes": "Acciones",
+            "opcoes": "Opciones",
+            "etf": "ETF",
+            "etf_rf": "ETF RF",
+            "fii": "FII",
+            "bdr": "BDR",
+            "termo": "TERMO",
+            "fip": "FIP",
+            "fip_ie": "FIP-IE",
+            "fidc": "FIDC",
+            "fiset": "FISET",
+            "fi_infra": "FI-Infra",
+            "fiagro": "FIAgro",
+            "fia": "FIA",
+            "fim": "FIM"
+        },
+        "columns": {
+            "price": "Precio",
+            "change": "Variación",
+            "quantity": "Cantidad",
+            "average": "Precio medio",
+            "result": "Resultado"
+        },
+        "dashboard": {
+            "title": "PANEL",
+            "intro": "Esta vista describe la cartera de renta variable. No sugiere compra, venta ni rebalanceo.",
+            "openResult": "Abierto",
+            "growthTitle": "Valorización de la cartera",
+            "growthEmpty": "Sin posiciones, la curva queda en cero. CDI e IBOV entran cuando la cotización esté conectada.",
+            "accumulatedTitle": "Rentabilidad acumulada",
+            "accumulatedHelp": "La rentabilidad acumulada suma, en reales, el resultado de las operaciones a lo largo del tiempo.",
+            "allocationTitle": "Inversiones por",
+            "allocationEmpty": "Sin posiciones para distribuir.",
+            "allocationUnavailable": "Sector, cartera y segmento FII no vienen en la posición de B3.",
+            "allocationCost": "El valor invertido no viene en la posición. B3 manda el valor de cierre.",
+            "openPositions": "Posiciones abiertas",
+            "openEmpty": "Ninguna posición abierta.",
+            "latestEarnings": "Últimos dividendos",
+            "modes": {
+                "money": "Monetario",
+                "roic": "ROIC",
+                "twrr": "TWRR"
+            },
+            "modeHelp": {
+                "money": "Valor usado en el cálculo: reales. Muestra valor invertido, valor actual y el resultado acumulado.",
+                "roic": "Retorno de la cartera sobre el capital invertido.",
+                "twrr": "Retorno de la cartera ponderado por el tiempo."
+            },
+            "growth": {
+                "invested": "Valor invertido",
+                "current": "Valor actual",
+                "twrr": "Valorización de la cartera (TWRR)",
+                "roic": "Valorización de la cartera (ROIC)",
+                "cdi": "Valorización CDI",
+                "ibov": "Valorización IBOV"
+            },
+            "accumulated": {
+                "return": "Rentabilidad",
+                "trades": "Trades",
+                "futures": "Futuros",
+                "earnings": "Dividendos",
+                "open": "Abierto"
+            },
+            "allocation": {
+                "market": "Mercado",
+                "portfolio": "Portafolio",
+                "sector": "Sector",
+                "broker": "Corredora",
+                "fiiSegment": "Segmento FII"
+            },
+            "allocationValue": {
+                "current": "Valor actual",
+                "invested": "Valor invertido"
+            }
+        },
+        "earnings": {
+            "title": "DIVIDENDOS",
+            "gridTitle": "GRILLA DE DIVIDENDOS",
+            "registerTitle": "REGISTRO",
+            "intro": "Los dividendos son lo que pagó la posición: dividendos, JCP, rendimientos, bonificación y amortización. El rendimiento sobre el costo aparece cuando hay precio medio.",
+            "tabs": {
+                "dashboard": "Panel",
+                "grid": "Grilla",
+                "register": "Registro"
+            },
+            "investedNow": "Total invertido actual",
+            "total": "Total dividendos",
+            "monthlyAverage": "Promedio mensual",
+            "yield": "Retorno",
+            "summaryNote": "El total y el promedio usan los dividendos registrados. La fecha del filtro no cambia ese resumen. El retorno queda en cero mientras no haya valor invertido.",
+            "dateNote": "Las fechas inicial y final filtran el historial. No cambian el resumen.",
+            "minDate": "Fecha inicial",
+            "maxDate": "Fecha final",
+            "monthly": "Mensual",
+            "yearly": "Anual",
+            "topGenerators": "Mayores generadores",
+            "byAsset": "Dividendos por activo",
+            "agenda": "Agenda de dividendos",
+            "yieldNeedsCost": "Yield y yield on cost dependen del precio medio de la posición. Sin costo, quedan fuera.",
+            "empty": "Ningún dividendo encontrado.",
+            "emptyYear": "Ningún dividendo encontrado en el año {{year}}.",
+            "year": "Año {{year}}",
+            "newTitle": "Nuevo dividendo",
+            "payday": "Pago (AAAA-MM-DD)",
+            "perShare": "Valor por activo",
+            "save": "Guardar dividendo",
+            "saved": "Dividendo registrado en esta sesión.",
+            "invalid": "Informa activo, tipo, fecha de pago, cantidad y valor por activo.",
+            "remove": "Eliminar",
+            "manual": "Registro manual. La importación de B3 todavía no está activa.",
+            "types": {
+                "dividend": "Dividendos",
+                "jcp": "JCP",
+                "income": "Rendimiento",
+                "bonus": "Bonificación",
+                "amortization": "Amortización"
+            },
+            "months": {
+                "jan": "Ene",
+                "feb": "Feb",
+                "mar": "Mar",
+                "apr": "Abr",
+                "may": "May",
+                "jun": "Jun",
+                "jul": "Jul",
+                "aug": "Ago",
+                "sep": "Sep",
+                "oct": "Oct",
+                "nov": "Nov",
+                "dec": "Dic"
+            }
+        },
+        "b3": {
+            "title": "Cuenta B3",
+            "explain": "La posición, el cierre y los dividendos vienen del área del inversor de B3, con el saldo de ayer. Autorizas con tu CPF en el sitio de B3. La contraseña no entra en FinTree.",
+            "document": "CPF",
+            "authorize": "Autorizar en B3",
+            "sync": "Actualizar desde B3",
+            "reference": "Cierre del {{date}}. Todavía no incluye la sesión de hoy.",
+            "linked": "CPF vinculado: {{document}}",
+            "optInMissing": "El enlace de autorización llega en el paquete de acceso de B3. El CPF quedó guardado para la próxima actualización.",
+            "invalidDocument": "Informa un CPF válido. La contraseña de B3 no entra aquí.",
+            "notConfigured": "El paquete de acceso de B3 todavía no está en el servidor. Sin él, la consulta no sale.",
+            "consentRequired": "B3 todavía no liberó este CPF. Termina la autorización en el área del inversor y actualiza de nuevo.",
+            "authorizeFirst": "Autoriza el CPF antes de actualizar.",
+            "synced": "B3 devolvió {{positions}} posiciones y {{earnings}} dividendos.",
+            "failed": "No fue posible actualizar desde B3."
+        }
+    },
     "productList": {
         "pageTitle": "Lista de Productos",
         "errorLogMessage": "Error al obtener datos"

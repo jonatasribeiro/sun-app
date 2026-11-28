@@ -11,7 +11,7 @@ export default function DefaultWrapperForDev(props) {
 
   return (
       <Page className="w-screen h-screen bg-[#f8faf7]" style={{ display: "flex", flexDirection: "column" }}>
-          <HeaderComponent title={props.title} hideBack={props.hideBack} handleBack={props.handleBack} />
+          {!props.hideHeader && <HeaderComponent title={props.title} hideBack={props.hideBack} handleBack={props.handleBack} />}
           {props.children}
           <TabBarComponent />
       </Page>
