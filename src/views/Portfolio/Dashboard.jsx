@@ -6,7 +6,7 @@ import { ACCUMULATED_SERIES, ALLOCATION_GROUPS, CHART_MODES, GROWTH_SERIES } fro
 import { allocationTotals } from "@/services/b3Book";
 import { summarize } from "@/services/portfolioHome";
 import { useBookSlice } from "@/services/useEquityBook";
-import { money, percent } from "@/views/Portfolio/format";
+import { money, percent } from "@/services/portfolioFormat";
 
 export default function PortfolioDashboard() {
   const { t, i18n } = useTranslation();

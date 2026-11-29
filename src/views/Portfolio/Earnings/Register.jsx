@@ -7,7 +7,7 @@ import EarningsTabs from "@/components/EarningsTabs";
 import EquityChrome from "@/components/EquityChrome";
 import { EARNING_TYPES, earningAmount } from "@/services/equityArea";
 import { addEarning, removeEarning } from "@/services/earningsBook";
-import { money } from "@/views/Portfolio/format";
+import { money } from "@/services/portfolioFormat";
 
 const EMPTY_FORM = {
   ticker: "",
