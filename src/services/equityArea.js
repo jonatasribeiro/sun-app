@@ -41,6 +41,7 @@ export function createEarning(draft, sequence = 0) {
     valuePerShare,
     total: earningAmount(quantity, valuePerShare),
     broker: String(draft?.broker || "").trim(),
+    bookId: draft?.bookId || "",
   };
 }
 

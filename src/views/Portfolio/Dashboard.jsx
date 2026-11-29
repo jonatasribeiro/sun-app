@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button } from "eitri-luminus";
 import EquityChrome from "@/components/EquityChrome";
 import { ACCUMULATED_SERIES, ALLOCATION_GROUPS, CHART_MODES, GROWTH_SERIES } from "@/services/equityArea";
 import { allocationTotals } from "@/services/b3Book";
-import { listEarnings, subscribeEarnings } from "@/services/earningsBook";
 import { summarize } from "@/services/portfolioHome";
-import { useServerEarnings, useServerPositions } from "@/services/useEquityBook";
+import { useBookSlice } from "@/services/useEquityBook";
 import { money, percent } from "@/views/Portfolio/format";
 
 export default function PortfolioDashboard() {
@@ -15,18 +14,15 @@ export default function PortfolioDashboard() {
   const [mode, setMode] = useState("money");
   const [allocation, setAllocation] = useState("market");
   const [allocationValue, setAllocationValue] = useState("current");
-  const [positions, setPositions] = useState([]);
-  const [earnings, setEarnings] = useState(listEarnings);
+  const slice = useBookSlice();
+  const positions = slice.positions;
+  const bookEarnings = slice.earnings;
   const book = summarize(positions);
-  const earningsTotal = earnings.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
+  const earningsTotal = bookEarnings.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
   const splitField = allocation === "broker" ? "broker" : "marketId";
   const canSplit = allocationValue === "current" && (allocation === "market" || allocation === "broker");
   const split = canSplit ? allocationTotals(positions, splitField) : [];
   const referenceDate = positions.find((position) => position.referenceDate)?.referenceDate;
-
-  useServerPositions(setPositions);
-  useServerEarnings();
-  useEffect(() => subscribeEarnings(setEarnings), []);
 
   return (
     <EquityChrome title={t("portfolio.dashboard.title")}>
@@ -119,10 +115,10 @@ export default function PortfolioDashboard() {
       </Section>
 
       <Section title={t("portfolio.dashboard.latestEarnings")}>
-        {earnings.length === 0 && (
+        {bookEarnings.length === 0 && (
           <Text render="p" className="text-sm" style={{ color: "#414942" }}>{t("portfolio.earnings.empty")}</Text>
         )}
-        {earnings.slice(-5).reverse().map((item) => (
+        {bookEarnings.slice(-5).reverse().map((item) => (
           <Metric
             key={item.id}
             label={`${item.ticker} · ${t(`portfolio.earnings.types.${item.type}`)} · ${item.payday}`}

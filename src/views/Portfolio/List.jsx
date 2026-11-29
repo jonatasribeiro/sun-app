@@ -7,9 +7,10 @@ import EquityMenu from "@/components/EquityMenu";
 import EquityService from "@/services/EquityService";
 import { earningFromB3, errorCode, positionFromB3 } from "@/services/b3Book";
 import { mergeServerEarnings } from "@/services/earningsBook";
+import { bookById, positionsInBook, selectBook } from "@/services/investmentBooks";
+import { useCurrentBook } from "@/services/useEquityBook";
 import {
   EMPTY_FILTER,
-  MARKET_IDS,
   activeFilterCount,
   applyFilters,
   createGroup,
@@ -30,15 +31,19 @@ export default function PortfolioList() {
   const [b3, setB3] = useState(null);
   const [documentNumber, setDocumentNumber] = useState("");
 
+  const liveBook = useCurrentBook();
+  const requested = Eitri.navigation.getParams?.()?.book;
+  const shelf = requested && bookById(requested) ? selectBook(requested) : liveBook;
   const language = i18n.language ?? "pt-BR";
-  const visiblePositions = useMemo(() => applyFilters(book.positions, filter), [book.positions, filter]);
+  const shelfPositions = useMemo(() => positionsInBook(book.positions, shelf.id), [book.positions, shelf.id]);
+  const visiblePositions = useMemo(() => applyFilters(shelfPositions, filter), [shelfPositions, filter]);
   const summary = useMemo(() => summarize(visiblePositions), [visiblePositions]);
   const groups = useMemo(
     () => groupPositions(visiblePositions, book.groups, autoArrange),
     [visiblePositions, book.groups, autoArrange],
   );
   const filterCount = activeFilterCount(filter);
-  const brokers = [...new Set(book.positions.map((position) => position.broker).filter(Boolean))];
+  const brokers = [...new Set(shelfPositions.map((position) => position.broker).filter(Boolean))];
 
   useEffect(() => {
     loadB3();
@@ -103,7 +108,7 @@ export default function PortfolioList() {
         <View className="flex flex-row items-center gap-2">
           <Button className="btn btn-ghost btn-circle text-white" onClick={() => toggle("menu")}>☰</Button>
           <Text className="font-headline font-bold text-lg tracking-wide text-white">
-            {t("portfolio.home.title")}
+            {t(`investments.books.${shelf.id}.title`)}
           </Text>
         </View>
         <View className="flex flex-row items-center">
@@ -125,6 +130,12 @@ export default function PortfolioList() {
       )}
 
       <View className="flex-1 px-4" style={{ overflowY: "auto", paddingBottom: "8rem", backgroundColor: "#F4F6F8" }}>
+        <Text className="text-xs font-bold tracking-widest uppercase mt-4" style={{ color: "#717970" }}>
+          {t(`investments.liquidity.${shelf.liquidity}`)}
+        </Text>
+        <Text render="p" className="text-sm mt-1" style={{ color: "#414942" }}>
+          {t(`investments.books.${shelf.id}.description`)}
+        </Text>
         {book.delayedQuotes && (
           <Text className="text-xs mt-3" style={{ color: "#717970" }}>{t("portfolio.home.delayed")}</Text>
         )}
@@ -178,7 +189,7 @@ export default function PortfolioList() {
                   label={t("portfolio.markets.all")}
                   onClick={() => setFilter({ ...filter, marketId: "" })}
                 />
-                {MARKET_IDS.map((id) => (
+                {shelf.markets.map((id) => (
                   <Choice
                     key={id}
                     active={filter.marketId === id}
@@ -297,7 +308,7 @@ export default function PortfolioList() {
         {visiblePositions.length === 0 && filterCount === 0 && (
           <View className="mt-8 flex flex-col items-center gap-4">
             <Text render="p" className="text-base text-center" style={{ color: "#414942" }}>
-              {t("portfolio.home.empty")}
+              {t(`investments.books.${shelf.id}.empty`)}
             </Text>
             <Button className="btn btn-primary rounded-full" onClick={() => setNotice(t("portfolio.home.importLater"))}>
               {t("portfolio.home.importNote")}

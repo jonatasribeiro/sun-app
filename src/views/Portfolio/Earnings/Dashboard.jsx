@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { useServerEarnings } from "@/services/useEquityBook";
+import { useMemo, useState } from "react";
+import { useBookSlice } from "@/services/useEquityBook";
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button, TextInput } from "eitri-luminus";
 import EarningsTabs from "@/components/EarningsTabs";
@@ -12,19 +12,15 @@ import {
   summarizeEarnings,
   topGenerators,
 } from "@/services/equityArea";
-import { listEarnings, subscribeEarnings } from "@/services/earningsBook";
 import { money, percent } from "@/views/Portfolio/format";
 
 export default function EarningsDashboard() {
   const { t, i18n } = useTranslation();
   const language = i18n.language ?? "pt-BR";
-  const [earnings, setEarnings] = useState(listEarnings);
+  const earnings = useBookSlice().earnings;
   const [period, setPeriod] = useState("monthly");
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState({ ticker: "", type: "", minDate: "", maxDate: "" });
-
-  useServerEarnings();
-  useEffect(() => subscribeEarnings(setEarnings), []);
 
   const summary = useMemo(() => summarizeEarnings(earnings, 0), [earnings]);
   const visible = useMemo(() => filterEarnings(earnings, filter), [earnings, filter]);
