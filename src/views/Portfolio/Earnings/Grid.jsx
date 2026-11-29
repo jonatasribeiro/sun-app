@@ -5,7 +5,7 @@ import { View, Text, Button } from "eitri-luminus";
 import EarningsTabs from "@/components/EarningsTabs";
 import EquityChrome from "@/components/EquityChrome";
 import { EARNING_TYPES, earningsGrid, filterEarnings } from "@/services/equityArea";
-import { MONTH_KEYS, money } from "@/views/Portfolio/format";
+import { MONTH_KEYS, money } from "@/services/portfolioFormat";
 
 export default function EarningsGrid() {
   const { t, i18n } = useTranslation();

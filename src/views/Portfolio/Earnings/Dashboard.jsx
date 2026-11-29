@@ -12,7 +12,7 @@ import {
   summarizeEarnings,
   topGenerators,
 } from "@/services/equityArea";
-import { money, percent } from "@/views/Portfolio/format";
+import { money, percent } from "@/services/portfolioFormat";
 
 export default function EarningsDashboard() {
   const { t, i18n } = useTranslation();

@@ -1,6 +1,7 @@
 import Eitri from "eitri-bifrost";
 import ArrowLeft from "../assets/icons/arrow-left.svg";
 import { View, Text, Image, Button } from "eitri-luminus";
+import "../assets/styles/fonts";
 import "../assets/styles/global.css";
 
 export default function HeaderComponent(props) {
