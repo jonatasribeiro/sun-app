@@ -183,8 +183,37 @@
             "strategyEmptyDescription": "A goal without a path is only a wish. Choose an allocation so you know how to get there with less surprise.",
             "strategyCta": "Choose strategy",
             "strategyChange": "Change strategy",
-            "strategyNote": "This mix is the goal's target. When the portfolio drifts from it, FinTree explains the adjustment — and only proceeds after you confirm.",
-            "frequencyLabel": "Rebalancing"
+            "pathMarks": {
+                "title": "The goal's horizon",
+                "intro": "Prices change every day. The decision in this goal is the mix, across the horizon you chose. Checking the close often turns a long plan into a task for today.",
+                "cadence": {
+                    "MONTHLY": "The agreed look at this path is monthly. It is there to remember the mix. Between looks, the weights change because prices change. That belongs to the horizon.",
+                    "QUARTERLY": "The agreed look at this path is quarterly. It is there to remember the mix. Between looks, the weights change because prices change. That belongs to the horizon.",
+                    "ANNUALLY": "The agreed look at this path is yearly. It is there to remember the mix. Between looks, the weights change because prices change. That belongs to the horizon.",
+                    "none": "Between looks, the weights change because prices change. That belongs to the horizon."
+                },
+                "horizon": "The mix is built through {{date}}. One close does not measure the path.",
+                "photoTitle": "A picture of the close",
+                "photoHelp": "This picture says where the money sat. It stays apart from the mix above and does not ask you to match one to the other.",
+                "reference": "Picture from {{date}}",
+                "total": "Value in this picture",
+                "incomplete": "Some position arrived without a closing value. The picture is incomplete.",
+                "classShare": "{{klass}}: {{marked}} of this picture.",
+                "classValue": "{{klass}} adds up to {{value}} in this picture.",
+                "classUnknown": "In this picture, some position in {{klass}} is missing its close.",
+                "absence": "{{klass}} is part of the path. In this picture, B3 did not mark that class. It is built across the horizon, not in one session.",
+                "error": "Could not read the B3 positions.",
+                "retry": "Try again",
+                "fixedIncome": "Fixed income held outside the exchange is part of the path. Tesouro and CDB are not in this B3 picture.",
+                "crypto": "Crypto is part of the path and is not in this picture.",
+                "listedFixedIncome": "The fixed-income ETF in this picture adds up to {{value}}. It trades on the exchange and does not stand for the path's fixed income.",
+                "listedFixedIncomeUnknown": "A fixed-income ETF has no closing value. It trades on the exchange and does not stand for the path's fixed income.",
+                "closedFunds": "Closed-end funds in this picture add up to {{value}}. They stay outside the mix, because they are not an exchange holding.",
+                "closedFundsUnknown": "A closed-end fund has no closing value. It stays outside the mix, because it is not an exchange holding.",
+                "asideTitle": "What this picture does not reach",
+                "exteriorNote": "International in this picture means BDR and foreign REIT. A stock held at a broker abroad is not included yet."
+            },
+            "frequencyLabel": "Review"
         },
         "horizons": {
             "SHORT_TERM": "Short term",

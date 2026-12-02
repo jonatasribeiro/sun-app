@@ -183,8 +183,37 @@
             "strategyEmptyDescription": "Um objetivo sem caminho é só um desejo. Escolha uma alocação para saber como chegar lá com menos susto.",
             "strategyCta": "Escolher estratégia",
             "strategyChange": "Trocar estratégia",
-            "strategyNote": "Esta mistura é o alvo do objetivo. Quando a carteira se afastar dela, o FinTree explica o ajuste — e só segue depois da sua confirmação.",
-            "frequencyLabel": "Rebalanceamento"
+            "pathMarks": {
+                "title": "O prazo do objetivo",
+                "intro": "O preço muda todo dia. A decisão deste objetivo é a mistura, ao longo do horizonte que você escolheu. Olhar o fechamento com frequência faz um plano longo parecer uma tarefa de hoje.",
+                "cadence": {
+                    "MONTHLY": "A olhada combinada neste caminho é mensal. Ela serve para lembrar a mistura. Entre uma e outra, a proporção muda porque os preços mudam. Isso faz parte do prazo.",
+                    "QUARTERLY": "A olhada combinada neste caminho é trimestral. Ela serve para lembrar a mistura. Entre uma e outra, a proporção muda porque os preços mudam. Isso faz parte do prazo.",
+                    "ANNUALLY": "A olhada combinada neste caminho é anual. Ela serve para lembrar a mistura. Entre uma e outra, a proporção muda porque os preços mudam. Isso faz parte do prazo.",
+                    "none": "Entre uma olhada e outra, a proporção muda porque os preços mudam. Isso faz parte do prazo."
+                },
+                "horizon": "A mistura se constrói até {{date}}. Um fechamento não mede o caminho.",
+                "photoTitle": "Um retrato do fechamento",
+                "photoHelp": "Este retrato diz onde o dinheiro estava. Ele fica separado da mistura de cima e não pede para igualar uma à outra.",
+                "reference": "Retrato de {{date}}",
+                "total": "Valor nesse retrato",
+                "incomplete": "Alguma posição veio sem valor de fechamento. O retrato fica incompleto.",
+                "classShare": "{{klass}}: {{marked}} deste retrato.",
+                "classValue": "{{klass}} soma {{value}} neste retrato.",
+                "classUnknown": "Neste retrato, falta o fechamento de alguma posição em {{klass}}.",
+                "absence": "{{klass}} faz parte do caminho. Neste retrato, a B3 não marcou essa classe. Ela se constrói ao longo do horizonte, não num pregão.",
+                "error": "Não foi possível ler as posições da B3.",
+                "retry": "Tentar novamente",
+                "fixedIncome": "Renda fixa fora da bolsa faz parte do caminho. Tesouro e CDB não entram neste retrato da B3.",
+                "crypto": "Cripto faz parte do caminho e não entra neste retrato.",
+                "listedFixedIncome": "O ETF de renda fixa neste retrato soma {{value}}. Ele é bolsa e não representa a renda fixa do caminho.",
+                "listedFixedIncomeUnknown": "Há ETF de renda fixa sem valor de fechamento. Ele é bolsa e não representa a renda fixa do caminho.",
+                "closedFunds": "Fundo fechado neste retrato soma {{value}}. Ele fica fora da mistura, porque não é bolsa.",
+                "closedFundsUnknown": "Há fundo fechado sem valor de fechamento. Ele fica fora da mistura, porque não é bolsa.",
+                "asideTitle": "O que este retrato não alcança",
+                "exteriorNote": "Exterior neste retrato é BDR e REIT de fora. Ação em corretora no exterior ainda não entra."
+            },
+            "frequencyLabel": "Olhada"
         },
         "horizons": {
             "SHORT_TERM": "Curto prazo",

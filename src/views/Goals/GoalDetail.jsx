@@ -3,8 +3,12 @@ import { useTranslation } from "eitri-i18n";
 import Eitri from "eitri-bifrost";
 import { View, Text, Button, Skeleton } from "eitri-luminus";
 import DefaultWrapperForDev from "@/components/DefaultWrapperForDev";
+import PathMarks from "@/components/PathMarks";
 import StrategySummary from "@/components/StrategySummary";
+import { positionFromB3 } from "@/services/b3Book";
+import EquityService from "@/services/EquityService";
 import GoalsService from "@/services/GoalsService";
+import { comparePath } from "@/services/pathMarks";
 import StrategiesService from "@/services/StrategiesService";
 import { isKnownGoal, presentationFor } from "@/services/objectivePlan";
 
@@ -15,6 +19,8 @@ export default function GoalDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [strategyError, setStrategyError] = useState(false);
+  const [positions, setPositions] = useState(null);
+  const [positionsError, setPositionsError] = useState(false);
 
   const goalId = readGoalId();
 
@@ -44,10 +50,22 @@ export default function GoalDetail() {
       } else {
         setStrategy(null);
       }
+      await loadPositions();
     } catch {
       setError(true);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function loadPositions() {
+    try {
+      setPositionsError(false);
+      const rows = await EquityService.positions();
+      setPositions((rows || []).map(positionFromB3));
+    } catch {
+      setPositions(null);
+      setPositionsError(true);
     }
   }
 
@@ -184,11 +202,14 @@ export default function GoalDetail() {
               {!strategyError && strategy && (
                 <View className="flex flex-col gap-5">
                   <StrategySummary strategy={strategy} />
-                  <View className="p-4 rounded-2xl" style={{ backgroundColor: "#D8F3DC" }}>
-                    <Text render="p" className="text-sm leading-relaxed" style={{ color: "#134e35" }}>
-                      {t("goals.detail.strategyNote")}
-                    </Text>
-                  </View>
+                  <PathMarks
+                    comparison={positions ? comparePath(strategy.allocations, positions) : null}
+                    frequency={strategy.rebalancingFrequency}
+                    targetDate={goal.targetDate}
+                    loading={!positionsError && positions == null}
+                    error={positionsError}
+                    onRetry={loadPositions}
+                  />
                   <Button className="btn btn-ghost rounded-full font-bold" onClick={openStrategyPick}>
                     {t("goals.detail.strategyChange")}
                   </Button>
