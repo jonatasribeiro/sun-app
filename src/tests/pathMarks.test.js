@@ -1,4 +1,4 @@
-import { comparePath } from "../services/pathMarks";
+import { comparePath, longTermView } from "../services/pathMarks";
 
 const PATH = [
   { assetClass: "ACOES", percentage: 40 },
@@ -68,6 +68,18 @@ describe("pathMarks", () => {
 
     expect(comparison.closedFunds).toMatchObject({ markedValue: 8000, markedPercent: 100, hasPositions: true });
     expect(comparison.measured.find((row) => row.assetClass === "ACOES").markedPercent).toBe(0);
+  });
+
+  test("keeps the close as a portrait and leaves the path percent out of it", () => {
+    const view = longTermView(comparePath(PATH, [
+      position("PETR4", "acoes", 60000),
+      position("HGLG11", "fii", 10000),
+    ]));
+
+    expect(view.photograph.map((row) => row.assetClass)).toEqual(["ACOES", "FII"]);
+    expect(view.photograph.every((row) => row.pathPercent == null)).toBe(true);
+    expect(view.absences).toEqual(["EXTERIOR"]);
+    expect(Object.hasOwn(view, "gap")).toBe(false);
   });
 
   test("omits a class the path does not list and the close does not hold", () => {

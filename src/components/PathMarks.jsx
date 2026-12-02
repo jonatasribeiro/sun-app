@@ -1,14 +1,9 @@
 import { useTranslation } from "eitri-i18n";
 import { View, Text, Button, Skeleton } from "eitri-luminus";
 import { percent } from "@/services/portfolioFormat";
+import { longTermView } from "@/services/pathMarks";
 
-const CLASS_COLOR = {
-  ACOES: "#2D7A4F",
-  FII: "#754b00",
-  EXTERIOR: "#306ee8",
-};
-
-export default function PathMarks({ comparison, loading, error, onRetry }) {
+export default function PathMarks({ comparison, frequency, targetDate, loading, error, onRetry }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language ?? "pt-BR";
 
@@ -35,71 +30,77 @@ export default function PathMarks({ comparison, loading, error, onRetry }) {
 
   if (!comparison) return null;
 
+  const view = longTermView(comparison);
+  const when = targetDate ? formatDate(targetDate, language) : "";
   const aside = asideLines(comparison, t, language);
-  const showsExterior = comparison.measured.some((row) => row.assetClass === "EXTERIOR");
+  const showsExterior = view.photograph.some((row) => row.assetClass === "EXTERIOR")
+    || view.absences.includes("EXTERIOR");
 
   return (
     <View className="flex flex-col gap-4">
-      <View className="flex flex-col gap-1">
+      <Text className="text-xs font-bold tracking-widest uppercase" style={{ color: "#717970" }}>
+        {t("goals.detail.pathMarks.title")}
+      </Text>
+      <Text render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
+        {t("goals.detail.pathMarks.intro")}
+      </Text>
+      <Text render="p" className="text-sm leading-relaxed" style={{ color: "#134e35" }}>
+        {t(cadenceKey(frequency))}
+      </Text>
+      {when ? (
+        <Text render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
+          {t("goals.detail.pathMarks.horizon", { date: when })}
+        </Text>
+      ) : null}
+
+      <View className="flex flex-col gap-3 pt-2">
         <Text className="text-xs font-bold tracking-widest uppercase" style={{ color: "#717970" }}>
-          {t("goals.detail.pathMarks.title")}
+          {t("goals.detail.pathMarks.photoTitle")}
         </Text>
         {comparison.referenceDate ? (
           <Text className="text-xs" style={{ color: "#717970" }}>
             {t("goals.detail.pathMarks.reference", { date: formatDate(comparison.referenceDate, language) })}
           </Text>
         ) : null}
-      </View>
-
-      <Text render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
-        {t("goals.detail.pathMarks.intro")}
-      </Text>
-
-      {comparison.markedTotal != null && (
-        <View className="flex flex-row justify-between">
-          <Text className="text-sm" style={{ color: "#1A1C1C" }}>
-            {t("goals.detail.pathMarks.total")}
-          </Text>
-          <Text className="text-sm font-headline font-bold" style={{ color: "#096138" }}>
-            {money(comparison.markedTotal, language)}
-          </Text>
-        </View>
-      )}
-
-      {comparison.incomplete && (
-        <Text render="p" className="text-sm leading-relaxed" style={{ color: "#754b00" }}>
-          {t("goals.detail.pathMarks.incomplete")}
-        </Text>
-      )}
-
-      {comparison.measured.map((row) => (
-        <View key={row.assetClass} className="flex flex-col gap-2">
-          <Text className="text-sm font-bold" style={{ color: "#1A1C1C" }}>
-            {t(`strategies.assetClasses.${row.assetClass}`)}
-          </Text>
-          <ShareBar
-            label={t("goals.detail.pathMarks.path")}
-            value={row.pathPercent}
-            color={CLASS_COLOR[row.assetClass]}
-            language={language}
-          />
-          <ShareBar
-            label={t("goals.detail.pathMarks.marked")}
-            value={row.markedPercent}
-            color={CLASS_COLOR[row.assetClass]}
-            language={language}
-          />
-          <Text render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
-            {sentence(row, t, language)}
-          </Text>
-        </View>
-      ))}
-
-      {showsExterior && (
         <Text render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
-          {t("goals.detail.pathMarks.exteriorNote")}
+          {t("goals.detail.pathMarks.photoHelp")}
         </Text>
-      )}
+
+        {comparison.markedTotal != null && (
+          <View className="flex flex-row justify-between">
+            <Text className="text-sm" style={{ color: "#1A1C1C" }}>
+              {t("goals.detail.pathMarks.total")}
+            </Text>
+            <Text className="text-sm font-headline font-bold" style={{ color: "#096138" }}>
+              {money(comparison.markedTotal, language)}
+            </Text>
+          </View>
+        )}
+
+        {comparison.incomplete && (
+          <Text render="p" className="text-sm leading-relaxed" style={{ color: "#754b00" }}>
+            {t("goals.detail.pathMarks.incomplete")}
+          </Text>
+        )}
+
+        {view.photograph.map((row) => (
+          <Text key={row.assetClass} render="p" className="text-sm leading-relaxed" style={{ color: "#1A1C1C" }}>
+            {photoLine(row, t, language)}
+          </Text>
+        ))}
+
+        {view.absences.map((assetClass) => (
+          <Text key={assetClass} render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
+            {t("goals.detail.pathMarks.absence", { klass: t(`strategies.assetClasses.${assetClass}`) })}
+          </Text>
+        ))}
+
+        {showsExterior && (
+          <Text render="p" className="text-sm leading-relaxed" style={{ color: "#414942" }}>
+            {t("goals.detail.pathMarks.exteriorNote")}
+          </Text>
+        )}
+      </View>
 
       {aside.length > 0 && (
         <View className="flex flex-col gap-3 pt-2">
@@ -117,63 +118,30 @@ export default function PathMarks({ comparison, loading, error, onRetry }) {
   );
 }
 
-function ShareBar({ label, value, color, language }) {
-  const width = value == null ? 0 : Math.max(0, Math.min(100, value));
-  return (
-    <View>
-      <View className="flex flex-row justify-between mb-1">
-        <Text className="text-xs" style={{ color: "#717970" }}>{label}</Text>
-        <Text className="text-xs font-headline font-bold" style={{ color: "#1A1C1C" }}>
-          {value == null ? "—" : percent(value, language)}
-        </Text>
-      </View>
-      <View className="h-2 rounded-full" style={{ backgroundColor: "#E8EBE6" }}>
-        <View className="h-2 rounded-full" style={{ width: `${width}%`, backgroundColor: value == null ? "transparent" : color }} />
-      </View>
-    </View>
-  );
+function cadenceKey(frequency) {
+  if (frequency === "MONTHLY" || frequency === "QUARTERLY" || frequency === "ANNUALLY") {
+    return `goals.detail.pathMarks.cadence.${frequency}`;
+  }
+  return "goals.detail.pathMarks.cadence.none";
 }
 
-function sentence(row, t, language) {
+function photoLine(row, t, language) {
   const klass = t(`strategies.assetClasses.${row.assetClass}`);
-  const path = row.pathPercent == null ? null : percent(row.pathPercent, language);
-  if (path == null) {
-    if (row.markedPercent == null) return t("goals.detail.pathMarks.sentenceUnlistedUnknown", { klass });
-    if (row.markedPercent === 0) return t("goals.detail.pathMarks.sentenceUnlistedEmpty", { klass });
-    return t("goals.detail.pathMarks.sentenceUnlisted", { klass, marked: percent(row.markedPercent, language) });
-  }
-  if (row.markedValue == null) {
-    return t("goals.detail.pathMarks.sentenceUnknownClass", { klass, path });
-  }
-  if (row.markedPercent == null) {
-    return t("goals.detail.pathMarks.sentenceValueOnly", {
-      klass,
-      path,
-      value: money(row.markedValue, language),
-    });
-  }
-  if (row.markedPercent === 0) {
-    return t("goals.detail.pathMarks.sentenceEmpty", { klass, path });
-  }
-  return t("goals.detail.pathMarks.sentence", { klass, path, marked: percent(row.markedPercent, language) });
+  if (row.kind === "unknown") return t("goals.detail.pathMarks.classUnknown", { klass });
+  if (row.kind === "value") return t("goals.detail.pathMarks.classValue", { klass, value: money(row.markedValue, language) });
+  return t("goals.detail.pathMarks.classShare", { klass, marked: percent(row.markedPercent, language) });
 }
 
 function asideLines(comparison, t, language) {
   const lines = [];
   if (comparison.fixedIncomePath > 0) {
-    lines.push({
-      key: "fixedIncome",
-      text: t("goals.detail.pathMarks.fixedIncome", { path: percent(comparison.fixedIncomePath, language) }),
-    });
+    lines.push({ key: "fixedIncome", text: t("goals.detail.pathMarks.fixedIncome") });
   }
   if (comparison.listedFixedIncome.hasPositions) {
     lines.push({ key: "listedFixedIncome", text: listedLine(comparison.listedFixedIncome, t, language) });
   }
   if (comparison.cryptoPath > 0) {
-    lines.push({
-      key: "crypto",
-      text: t("goals.detail.pathMarks.crypto", { path: percent(comparison.cryptoPath, language) }),
-    });
+    lines.push({ key: "crypto", text: t("goals.detail.pathMarks.crypto") });
   }
   if (comparison.closedFunds.hasPositions) {
     lines.push({ key: "closedFunds", text: closedLine(comparison.closedFunds, t, language) });
@@ -183,24 +151,12 @@ function asideLines(comparison, t, language) {
 
 function listedLine(book, t, language) {
   if (book.unknown || book.markedValue == null) return t("goals.detail.pathMarks.listedFixedIncomeUnknown");
-  if (book.markedPercent == null) {
-    return t("goals.detail.pathMarks.listedFixedIncomeValueOnly", { value: money(book.markedValue, language) });
-  }
-  return t("goals.detail.pathMarks.listedFixedIncome", {
-    value: money(book.markedValue, language),
-    share: percent(book.markedPercent, language),
-  });
+  return t("goals.detail.pathMarks.listedFixedIncome", { value: money(book.markedValue, language) });
 }
 
 function closedLine(book, t, language) {
   if (book.unknown || book.markedValue == null) return t("goals.detail.pathMarks.closedFundsUnknown");
-  if (book.markedPercent == null) {
-    return t("goals.detail.pathMarks.closedFundsValueOnly", { value: money(book.markedValue, language) });
-  }
-  return t("goals.detail.pathMarks.closedFunds", {
-    value: money(book.markedValue, language),
-    share: percent(book.markedPercent, language),
-  });
+  return t("goals.detail.pathMarks.closedFunds", { value: money(book.markedValue, language) });
 }
 
 function money(value, language) {

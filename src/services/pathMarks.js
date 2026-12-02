@@ -77,6 +77,33 @@ function share(value, total) {
   return (value / total) * 100;
 }
 
+export function longTermView(comparison) {
+  const photograph = [];
+  const absences = [];
+  for (const row of comparison?.measured || []) {
+    if (row.hasPositions && row.markedValue == null) {
+      photograph.push({ assetClass: row.assetClass, kind: "unknown" });
+      continue;
+    }
+    if (row.markedPercent != null && row.markedPercent > 0) {
+      photograph.push({
+        assetClass: row.assetClass,
+        kind: "share",
+        markedPercent: row.markedPercent,
+        markedValue: row.markedValue,
+      });
+      continue;
+    }
+    if (row.markedValue > 0) {
+      photograph.push({ assetClass: row.assetClass, kind: "value", markedValue: row.markedValue });
+      continue;
+    }
+    if ((row.pathPercent || 0) > 0 && row.markedValue === 0) absences.push(row.assetClass);
+  }
+
+  return { photograph, absences };
+}
+
 function latestDate(positions) {
   const dates = positions.map((position) => String(position.referenceDate || "").slice(0, 10)).filter(Boolean).sort();
   return dates.length ? dates[dates.length - 1] : "";

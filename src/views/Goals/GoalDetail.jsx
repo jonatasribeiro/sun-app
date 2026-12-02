@@ -204,6 +204,8 @@ export default function GoalDetail() {
                   <StrategySummary strategy={strategy} />
                   <PathMarks
                     comparison={positions ? comparePath(strategy.allocations, positions) : null}
+                    frequency={strategy.rebalancingFrequency}
+                    targetDate={goal.targetDate}
                     loading={!positionsError && positions == null}
                     error={positionsError}
                     onRetry={loadPositions}
